@@ -1,7 +1,22 @@
 # Pratik Chouhan — Portfolio
 
-Plain HTML, CSS aur JavaScript. Koi framework nahi, koi build step nahi.
-Seedha GitHub Pages pe chal jaati hai.
+Plain HTML, CSS aur JavaScript. Koi framework nahi, koi build step nahi,
+koi dependency nahi. Seedha GitHub Pages pe chal jaati hai.
+
+**Live:** https://pratik2507.github.io
+
+## Features
+
+- **Dark mode** — header ke toggle se, ya `Shift + D`. Choice browser me
+  save hoti hai; pehli baar aapke OS ki setting follow karta hai.
+- **Command palette** — `⌘K` (Mac) / `Ctrl + K` (Windows). Kisi bhi section,
+  project ya action pe jump karo, email copy karo, theme badlo.
+- **Live dashboard** — The Lab section me asli interactive SVG chart.
+  Metric (rides / revenue / rating) aur vehicle type switch karo, chart
+  browser me redraw hota hai. Koi chart library nahi.
+- Scroll progress bar, stat counters, hero letter animation, drag carousel
+- Fully responsive, keyboard accessible, `prefers-reduced-motion` respected
+- Indore local time footer me live chalti hai
 
 ---
 
@@ -79,10 +94,10 @@ Ye abhi placeholder hain. `index.html` me `Ctrl+F` karke dhundho:
 
 | Dhundho | Kya karna hai |
 |---|---|
-| `your-handle` | **4 jagah** hai — apna LinkedIn aur GitHub username daalo |
-| `assets/portrait.jpg` | Apni photo is naam se `assets/` me daal do (square ya 4:5, 800px+). Nahi daali to placeholder box dikhega — site tootegi nahi |
+| `your-handle` | **2 jagah** hai — apna LinkedIn username daalo (GitHub already `pratik2507` set hai) |
+| `assets/portrait.jpg` | ✅ Already added. Badalni ho to usi naam se replace kar do (JPEG, 900px wide kaafi hai) |
 | `Business Analyst at YRI Science · Indore, India` | Hero banner. Job dhoondh rahe ho to `Open to business analyst roles · Indore / remote` kar lo |
-| Phone number | Abhi site pe **nahi** hai — maine jaan ke chhoda. Public site pe number daalne se spam calls aate hain. Chahiye to contact section me khud add kar lo |
+| Phone number | Site pe **nahi** hai (resume PDF me hai). Public page pe number daalne se spam calls aate hain. Chahiye to contact section me khud add kar lo |
 
 ### Lab aur case study pages
 
