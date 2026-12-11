@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bronze, silver, gold — Pratik Chouhan</title>
+<meta name="description" content="A practical walk-through of the Bronze-Silver-Gold data layering pattern.">
+<meta name="theme-color" content="#eeede8">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">PC</span>
+      <span class="brand-name">Pratik Chouhan</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#lab">Lab</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="head-cta" href="../assets/Pratik_Chouhan_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="wrap">
+    <a class="back" href="../index.html#lab">← The lab</a>
+
+    <p class="eyebrow" style="color:var(--accent);display:block;margin-bottom:1rem;">Walk-through</p>
+    <h1 class="page-title">Bronze, silver, gold</h1>
+    <p class="page-sub">What actually goes in each layer, and what I got wrong the first time.</p>
+
+    <dl class="meta-row">
+      <div><dt>Type</dt><dd>Walk-through</dd></div>
+      <div><dt>Context</dt><dd>AWS · S3 · Glue</dd></div>
+    </dl>
+
+
+    <div class="prose">
+    <div class="callout"><p><strong>Note:</strong> this page is a starting draft. Swap in your real screenshots, numbers and links — the structure is ready for them.</p></div>
+
+      <h2>The one-line version</h2>
+      <p>Bronze is what you were given. Silver is what it means. Gold is what
+      you are asked.</p>
+
+      <h2>Bronze — resist the urge to tidy</h2>
+      <p>The temptation is to clean on the way in. Don't. Bronze exists so that
+      when you find a bug in your transformation six weeks later, you can fix
+      the logic and re-run instead of re-fetching data that may no longer be
+      available.</p>
+      <ul>
+        <li>Store raw, in the format received</li>
+        <li>Partition by ingest date</li>
+        <li>Append, never overwrite</li>
+      </ul>
+
+      <h2>Silver — one meaning per column</h2>
+      <p>This is where the real work is: types, naming, deduplication,
+      resolving the same concept arriving three different ways.</p>
+      <ul>
+        <li>Consistent schema and column names</li>
+        <li>Bad rows quarantined to their own location, not dropped</li>
+        <li>Deduplicated against a key you have actually verified is a key</li>
+      </ul>
+
+      <h2>Gold — shaped for the question</h2>
+      <p>Pre-aggregated tables built for specific consumers. If a dashboard is
+      re-deriving joins at query time, the gold layer is not doing its job.</p>
+
+      <h2>What I got wrong</h2>
+      <p>First attempt, I treated silver as "clean enough" and let each gold
+      table do its own fixing. Three gold tables later I had three slightly
+      different definitions of the same metric. The rule I would give myself
+      earlier: a definition lives in exactly one layer, and that layer is
+      silver.</p>
+
+    </div>
+
+    <p style="margin-top:3rem;">
+      <a class="txt-link" href="../index.html#contact">Get in touch ↗</a>
+    </p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p>© <span id="yr">2026</span> Pratik Chouhan</p>
+    <p>Business Analyst · Indore, India</p>
+    <p class="foot-note">Built in plain HTML, CSS and JS.</p>
+    <p class="foot-links"><a href="../index.html">Home</a><a href="#">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

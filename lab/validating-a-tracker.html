@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validating a tracker — Pratik Chouhan</title>
+<meta name="description" content="How I validate an operational tracker before anyone reports off it.">
+<meta name="theme-color" content="#eeede8">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">PC</span>
+      <span class="brand-name">Pratik Chouhan</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#lab">Lab</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="head-cta" href="../assets/Pratik_Chouhan_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="wrap">
+    <a class="back" href="../index.html#lab">← The lab</a>
+
+    <p class="eyebrow" style="color:var(--accent);display:block;margin-bottom:1rem;">Write-up</p>
+    <h1 class="page-title">Validating a tracker</h1>
+    <p class="page-sub">The checks I run on a sheet before it becomes somebody's source of truth.</p>
+
+    <dl class="meta-row">
+      <div><dt>Type</dt><dd>Working notes</dd></div>
+      <div><dt>Applies to</dt><dd>Google Sheets · Excel</dd></div>
+    </dl>
+
+
+    <div class="prose">
+    <div class="callout"><p><strong>Note:</strong> this page is a starting draft. Swap in your real screenshots, numbers and links — the structure is ready for them.</p></div>
+
+      <h2>Why this matters more than the dashboard</h2>
+      <p>A tracker becomes a source of truth the moment someone makes a decision
+      from it, which usually happens before anybody has checked whether it is
+      true. Every reporting problem I have had to unpick traced back to the
+      sheet, not the chart.</p>
+
+      <h2>The checks</h2>
+      <h3>1. Does every row mean the same thing?</h3>
+      <p>Mixed grain is the quiet killer — one row per student in some places,
+      one per student-per-project in others. Totals look plausible and are
+      wrong.</p>
+
+      <h3>2. Are the keys actually unique?</h3>
+      <p>Count rows, count distinct keys. If they differ, find out why before
+      doing anything else.</p>
+
+      <h3>3. Is "empty" one thing or five?</h3>
+      <p>Blank, a space, "NA", "-" and "pending" are five different values that
+      a human reads as the same. Pick one and enforce it with validation.</p>
+
+      <h3>4. Do the dates make sense?</h3>
+      <p>Dates stored as text, two formats in one column, completion before
+      start. Sort ascending and descending and look at both ends.</p>
+
+      <h3>5. Does it agree with reality?</h3>
+      <p>Pick five rows at random and verify them against the actual source.
+      This catches the problems the other four checks cannot.</p>
+
+      <h2>Then make it hard to break</h2>
+      <ul>
+        <li>Data validation on every column that has a fixed set of answers</li>
+        <li>One input sheet, separate reporting sheet — never both in one tab</li>
+        <li>Protected ranges on anything formula-driven</li>
+        <li>A short note at the top saying what one row means</li>
+      </ul>
+
+    </div>
+
+    <p style="margin-top:3rem;">
+      <a class="txt-link" href="../index.html#contact">Get in touch ↗</a>
+    </p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p>© <span id="yr">2026</span> Pratik Chouhan</p>
+    <p>Business Analyst · Indore, India</p>
+    <p class="foot-note">Built in plain HTML, CSS and JS.</p>
+    <p class="foot-links"><a href="../index.html">Home</a><a href="#">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

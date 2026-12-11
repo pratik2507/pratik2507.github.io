@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ola ride analytics — Pratik Chouhan</title>
+<meta name="description" content="Case study: end-to-end Ola ride-booking analytics with SQL, Excel and Power BI.">
+<meta name="theme-color" content="#eeede8">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">PC</span>
+      <span class="brand-name">Pratik Chouhan</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#lab">Lab</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="head-cta" href="../assets/Pratik_Chouhan_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="wrap">
+    <a class="back" href="../index.html#work">← All projects</a>
+
+    <p class="eyebrow" style="color:var(--accent);display:block;margin-bottom:1rem;">Project 01 / 03</p>
+    <h1 class="page-title">Ola ride analytics</h1>
+    <p class="page-sub">An end-to-end look at ride-booking data: where demand comes from, when it peaks, and which vehicle types actually earn.</p>
+
+    <dl class="meta-row">
+      <div><dt>Stack</dt><dd>SQL · Excel · Power BI</dd></div>
+      <div><dt>Role</dt><dd>Analyst — end to end</dd></div>
+      <div><dt>Type</dt><dd>Self-directed project</dd></div>
+    </dl>
+
+
+    <div class="prose">
+    <div class="callout"><p><strong>Note:</strong> this page is a starting draft. Swap in your real screenshots, numbers and links — the structure is ready for them.</p></div>
+
+      <h2>The question</h2>
+      <p>Ride-booking data is big enough that the interesting parts hide. I wanted
+      to answer four things properly: when does demand actually peak, which
+      vehicle types carry the revenue, how do driver ratings move with
+      cancellations, and where is the revenue trend heading.</p>
+
+      <h2>Getting the data honest</h2>
+      <p>The raw set arrived across several tables, so the first pass was
+      structural rather than analytical.</p>
+      <ul>
+        <li>Cleaned and standardised fields before joining anything</li>
+        <li>Joined and aggregated multi-table datasets in SQL</li>
+        <li>Checked row counts and totals after every join, so a silent fan-out
+        could not quietly inflate a number</li>
+      </ul>
+
+      <h2>What the dashboard shows</h2>
+      <p>Built in Power BI, deliberately small: KPI cards up top, slicers for
+      period and vehicle type, trend visuals underneath.</p>
+      <ul>
+        <li>Demand by hour and by day of week — the peak-period view</li>
+        <li>Revenue trend over time, split by vehicle type</li>
+        <li>Driver-rating distribution against booking outcomes</li>
+        <li>Cancellation reasons, ranked</li>
+      </ul>
+
+      <h2>What I took from it</h2>
+      <p>The useful finding was not a single metric but a shape: demand and
+      revenue peak at different times, so staffing to demand alone leaves money
+      on the table. The second lesson was process — validating after each join
+      caught two errors that would have survived all the way to the dashboard.</p>
+
+    </div>
+
+    <p style="margin-top:3rem;">
+      <a class="txt-link" href="../index.html#contact">Get in touch ↗</a>
+    </p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p>© <span id="yr">2026</span> Pratik Chouhan</p>
+    <p>Business Analyst · Indore, India</p>
+    <p class="foot-note">Built in plain HTML, CSS and JS.</p>
+    <p class="foot-links"><a href="../index.html">Home</a><a href="#">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

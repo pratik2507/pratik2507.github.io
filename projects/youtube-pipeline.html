@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube trending pipeline on AWS — Pratik Chouhan</title>
+<meta name="description" content="Case study: automated YouTube trending data pipeline on AWS with S3, Lambda, Glue and Step Functions.">
+<meta name="theme-color" content="#eeede8">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">PC</span>
+      <span class="brand-name">Pratik Chouhan</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#lab">Lab</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="head-cta" href="../assets/Pratik_Chouhan_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="wrap">
+    <a class="back" href="../index.html#work">← All projects</a>
+
+    <p class="eyebrow" style="color:var(--accent);display:block;margin-bottom:1rem;">Project 02 / 03</p>
+    <h1 class="page-title">YouTube trending pipeline on AWS</h1>
+    <p class="page-sub">An automated pipeline that ingests, cleans, transforms and stores trending-video data across a Bronze–Silver–Gold structure.</p>
+
+    <dl class="meta-row">
+      <div><dt>Stack</dt><dd>S3 · Lambda · Glue · Step Functions</dd></div>
+      <div><dt>Pattern</dt><dd>Bronze – Silver – Gold</dd></div>
+      <div><dt>Type</dt><dd>Self-directed project</dd></div>
+    </dl>
+
+
+    <div class="prose">
+    <div class="callout"><p><strong>Note:</strong> this page is a starting draft. Swap in your real screenshots, numbers and links — the structure is ready for them.</p></div>
+
+      <h2>Why a pipeline and not a notebook</h2>
+      <p>A notebook answers a question once. Trending data changes daily, so the
+      interesting version of this problem is making the refresh boring — it
+      should run on a schedule, survive a bad response, and leave the raw data
+      intact so yesterday's logic can be re-run.</p>
+
+      <h2>The layers</h2>
+      <h3>Bronze — raw, untouched</h3>
+      <p>Landed exactly as received in S3. Nothing cleaned, nothing dropped.
+      This is the layer that lets you fix a transformation bug without
+      re-fetching history.</p>
+
+      <h3>Silver — cleaned and typed</h3>
+      <p>Glue jobs handle schema, types and the inconsistencies that come with
+      multi-region data. Column names normalised, categories resolved, bad rows
+      quarantined rather than silently dropped.</p>
+
+      <h3>Gold — ready to query</h3>
+      <p>Aggregated tables shaped for the questions actually being asked, so a
+      dashboard query does not re-do the joins every time.</p>
+
+      <h2>Orchestration</h2>
+      <ul>
+        <li>Step Functions sequences the stages and holds the retry logic</li>
+        <li>Lambda handles the light ingest and trigger work</li>
+        <li>A failed stage stops the run rather than half-writing the next layer</li>
+        <li>Scheduled so the whole thing needs no attention on a normal day</li>
+      </ul>
+
+      <h2>What I'd change next time</h2>
+      <p>I would add data-quality assertions between layers from day one rather
+      than bolting them on — the pipeline ran reliably well before it could
+      prove its output was correct, and those are not the same thing.</p>
+
+    </div>
+
+    <p style="margin-top:3rem;">
+      <a class="txt-link" href="../index.html#contact">Get in touch ↗</a>
+    </p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p>© <span id="yr">2026</span> Pratik Chouhan</p>
+    <p>Business Analyst · Indore, India</p>
+    <p class="foot-note">Built in plain HTML, CSS and JS.</p>
+    <p class="foot-links"><a href="../index.html">Home</a><a href="#">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#eeede8"/>
+  <rect x="4.5" y="4.5" width="55" height="55" fill="none" stroke="#15140f" stroke-width="3"/>
+  <text x="32" y="43" font-family="'Space Grotesk',Helvetica,Arial,sans-serif"
+        font-size="28" font-weight="700" letter-spacing="-1"
+        text-anchor="middle" fill="#15140f">PC</text>
+</svg>

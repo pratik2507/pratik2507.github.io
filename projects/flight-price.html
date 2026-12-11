@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flight price prediction — Pratik Chouhan</title>
+<meta name="description" content="Case study: flight price prediction with Python, XGBoost and scikit-learn, deployed with Streamlit.">
+<meta name="theme-color" content="#eeede8">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">PC</span>
+      <span class="brand-name">Pratik Chouhan</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#lab">Lab</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="head-cta" href="../assets/Pratik_Chouhan_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="wrap">
+    <a class="back" href="../index.html#work">← All projects</a>
+
+    <p class="eyebrow" style="color:var(--accent);display:block;margin-bottom:1rem;">Project 03 / 03</p>
+    <h1 class="page-title">Flight price prediction</h1>
+    <p class="page-sub">A full modelling workflow — preprocessing, feature engineering, XGBoost tuning — shipped as a Streamlit app that returns a predicted fare.</p>
+
+    <dl class="meta-row">
+      <div><dt>Stack</dt><dd>Python · XGBoost · scikit-learn · Streamlit</dd></div>
+      <div><dt>Output</dt><dd>Deployed web app</dd></div>
+      <div><dt>Type</dt><dd>Self-directed project</dd></div>
+    </dl>
+
+
+    <div class="prose">
+    <div class="callout"><p><strong>Note:</strong> this page is a starting draft. Swap in your real screenshots, numbers and links — the structure is ready for them.</p></div>
+
+      <h2>The problem</h2>
+      <p>Airfare looks random from the outside but most of the variance is
+      explainable: route, airline, how many stops, time of day, and how far
+      ahead you are booking. The goal was a model that captures that well
+      enough to be useful, and an interface someone non-technical can actually
+      use.</p>
+
+      <h2>Feature engineering did the heavy lifting</h2>
+      <p>The raw columns were not where the signal was. Most of the gain came
+      from deriving the things that matter:</p>
+      <ul>
+        <li>Duration broken out into usable numeric form</li>
+        <li>Departure and arrival split into hour-of-day buckets</li>
+        <li>Days-until-departure as its own feature</li>
+        <li>Stop count treated as ordinal, not categorical</li>
+        <li>Airline and route encoded without exploding dimensionality</li>
+      </ul>
+
+      <h2>Model</h2>
+      <p>XGBoost, tuned on the parameters that actually moved the error rather
+      than a full blind sweep. scikit-learn handled the preprocessing pipeline
+      so the exact same transformations run at prediction time — the failure
+      mode I most wanted to avoid was a model that works in the notebook and
+      drifts in the app.</p>
+
+      <h2>Shipping it</h2>
+      <p>A Streamlit app takes flight details and returns a predicted price.
+      Keeping the preprocessing inside a saved pipeline meant deployment was
+      loading one artefact, not reimplementing the feature logic.</p>
+
+      <h2>Honest limitations</h2>
+      <ul>
+        <li>Trained on historical data — it cannot see a fare war or a fuel spike</li>
+        <li>Routes thin on examples predict noticeably worse</li>
+        <li>It predicts a typical price, not the price you will be quoted</li>
+      </ul>
+
+    </div>
+
+    <p style="margin-top:3rem;">
+      <a class="txt-link" href="../index.html#contact">Get in touch ↗</a>
+    </p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p>© <span id="yr">2026</span> Pratik Chouhan</p>
+    <p>Business Analyst · Indore, India</p>
+    <p class="foot-note">Built in plain HTML, CSS and JS.</p>
+    <p class="foot-links"><a href="../index.html">Home</a><a href="#">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>
