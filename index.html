@@ -91,7 +91,7 @@
 
       <figure class="portrait" id="portrait">
         <img src="assets/portrait.jpg" alt="Portrait of Pratik Chouhan"
-             onerror="this.closest('.portrait').classList.add('is-empty');this.remove();">
+             onerror="if(this.dataset.alt!=='1'){this.dataset.alt='1';this.src='assets/portrait.png';}else{this.closest('.portrait').classList.add('is-empty');this.remove();}">
         <figcaption class="portrait-ph">
           <span>Add your photo</span>
           <code>assets/portrait.jpg</code>
