@@ -99,9 +99,13 @@ Ye abhi placeholder hain. `index.html` me `Ctrl+F` karke dhundho:
 | `Business Analyst at YRI Science · Indore, India` | Hero banner. Job dhoondh rahe ho to `Open to business analyst roles · Indore / remote` kar lo |
 | Phone number | Site pe **nahi** hai (resume PDF me hai). Public page pe number daalne se spam calls aate hain. Chahiye to contact section me khud add kar lo |
 
-### Lab aur case study pages
+### Case study pages
 
-In 6 pages pe ek yellow **"Note"** box hai. Content maine aapke resume
+Teeno project pages me asli results, code snippets aur GitHub links hain. Charts `assets/projects/` me hain.
+
+### Lab pages
+
+`lab/` ke 3 pages pe ek yellow **"Note"** box hai. Content maine aapke resume
 ke base pe draft kiya hai — real screenshots, actual numbers aur GitHub repo
 links daal ke wo note box delete kar dena.
 

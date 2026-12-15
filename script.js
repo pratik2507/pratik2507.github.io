@@ -270,6 +270,9 @@
       { g: 'Projects', t: 'Ola ride analytics',        k: 'sql power bi', a: { type: 'url', v: 'projects/ola-analytics.html' } },
       { g: 'Projects', t: 'YouTube pipeline on AWS',   k: 's3 lambda glue', a: { type: 'url', v: 'projects/youtube-pipeline.html' } },
       { g: 'Projects', t: 'Flight price prediction',   k: 'python xgboost', a: { type: 'url', v: 'projects/flight-price.html' } },
+      { g: 'Code', t: 'Ola analytics on GitHub', k: 'github code repo', a: { type: 'blank', v: 'https://github.com/pratik2507/ola-ride-analytics' } },
+      { g: 'Code', t: 'YouTube pipeline on GitHub', k: 'github code repo', a: { type: 'blank', v: 'https://github.com/pratik2507/youtube-trending-pipeline-aws' } },
+      { g: 'Code', t: 'Flight price on GitHub', k: 'github code repo', a: { type: 'blank', v: 'https://github.com/pratik2507/flight-price-prediction' } },
 
       { g: 'Lab', t: 'Validating a tracker',  k: 'sheets checks', a: { type: 'url', v: 'lab/validating-a-tracker.html' } },
       { g: 'Lab', t: 'Bronze, silver, gold',  k: 'layers aws', a: { type: 'url', v: 'lab/bronze-silver-gold.html' } },

@@ -68,52 +68,60 @@ document.documentElement.setAttribute('data-theme',m);}catch(e){}})();
 
     <p class="eyebrow" style="color:var(--accent);display:block;margin-bottom:1rem;">Project 02 / 03</p>
     <h1 class="page-title">YouTube trending pipeline on AWS</h1>
-    <p class="page-sub">An automated pipeline that ingests, cleans, transforms and stores trending-video data across a Bronze–Silver–Gold structure.</p>
+    <p class="page-sub">A pipeline that collects, cleans and shapes trending-video data for four countries across a Bronze–Silver–Gold structure.</p>
 
     <dl class="meta-row">
-      <div><dt>Stack</dt><dd>S3 · Lambda · Glue · Step Functions</dd></div>
-      <div><dt>Pattern</dt><dd>Bronze – Silver – Gold</dd></div>
+      <div><dt>Stack</dt><dd>S3 · Lambda · Glue (PySpark) · Step Functions</dd></div>
+      <div><dt>Data</dt><dd>1,58,098 real rows, 4 countries</dd></div>
       <div><dt>Type</dt><dd>Self-directed project</dd></div>
     </dl>
 
+    <p class="page-links">
+      <a class="btn btn-solid" href="https://github.com/pratik2507/youtube-trending-pipeline-aws" target="_blank" rel="noopener"><span>View code on GitHub ↗</span></a>
+    </p>
 
     <div class="prose">
-    <div class="callout"><p><strong>Note:</strong> code and project files are being added to GitHub; the link will appear here.</p></div>
+
+      <div class="callout"><p><strong>Status:</strong> the transforms have been run on the full history and the AWS parts are tested against a mocked account. It has not been deployed to live AWS yet.</p></div>
 
       <h2>Why a pipeline and not a notebook</h2>
-      <p>A notebook answers a question once. Trending data changes daily, so the
-      interesting version of this problem is making the refresh boring — it
-      should run on a schedule, survive a bad response, and leave the raw data
-      intact so yesterday's logic can be re-run.</p>
+      <p>A notebook answers a question once. Trending data changes daily, so the refresh has to run on a schedule, survive a bad response, and keep the raw data so old days can be processed again.</p>
 
       <h2>The layers</h2>
-      <h3>Bronze — raw, untouched</h3>
-      <p>Landed exactly as received in S3. Nothing cleaned, nothing dropped.
-      This is the layer that lets you fix a transformation bug without
-      re-fetching history.</p>
-
-      <h3>Silver — cleaned and typed</h3>
-      <p>Glue jobs handle schema, types and the inconsistencies that come with
-      multi-region data. Column names normalised, categories resolved, bad rows
-      quarantined rather than silently dropped.</p>
-
-      <h3>Gold — ready to query</h3>
-      <p>Aggregated tables shaped for the questions actually being asked, so a
-      dashboard query does not re-do the joins every time.</p>
-
-      <h2>Orchestration</h2>
       <ul>
-        <li>Step Functions sequences the stages and holds the retry logic</li>
-        <li>Lambda handles the light ingest and trigger work</li>
-        <li>A failed stage stops the run rather than half-writing the next layer</li>
-        <li>Scheduled so the whole thing needs no attention on a normal day</li>
+        <li><strong>Bronze:</strong> files exactly as received. Never edited</li>
+        <li><strong>Silver:</strong> typed, de-duplicated, categories resolved. Bad rows go to quarantine with a reason</li>
+        <li><strong>Gold:</strong> small tables shaped for the questions people ask</li>
       </ul>
 
-      <h2>What I'd change next time</h2>
-      <p>I would add data-quality assertions between layers from day one rather
-      than bolting them on — the pipeline ran reliably well before it could
-      prove its output was correct, and those are not the same thing.</p>
+      <h2>Every row accounted for</h2>
+      <div class="tbl"><table><thead><tr><th scope="col">Silver</th><th scope="col">Duplicates</th><th scope="col">Quarantined</th><th scope="col">Total</th></tr></thead><tbody><tr><td>1,52,666</td><td>4,784</td><td>648</td><td>1,58,098</td></tr></tbody></table></div>
+      <p>518 of the quarantined rows are Indian videos whose id had become <code>#NAME?</code>, which Excel does when an id starts with a dash. A gate checks this sum on every run and stops the pipeline if a row is missing.</p>
+      <pre tabindex="0" aria-label="Code from src/pipeline/silver.py"><code>reason = (
+    F.when(~F.coalesce(F.col("video_id"), F.lit("")).rlike(r"^[A-Za-z0-9_-]{11}$"), "invalid_video_id")
+    .when(F.col("trending_date").isNull(), "invalid_trending_date")
+    .when(F.col("published_at").isNull(), "invalid_publish_time")
+    .when(F.col("views").isNull() | (F.col("views") &lt; 0), "invalid_views")
+    .when(F.col("removed"), "video_removed")
+)</code></pre>
+      <p class="src"><a href="https://github.com/pratik2507/youtube-trending-pipeline-aws/blob/main/src/pipeline/silver.py#L19" target="_blank" rel="noopener">src/pipeline/silver.py ↗</a></p>
 
+      <h2>What the data shows</h2>
+      <figure><img src="../assets/projects/youtube-days-trending.png" width="1440" height="512" loading="lazy" alt="Average days on the trending list: UK 11.8, US 6.4, India 2.0, Canada 1.7"></figure>
+      <figure><img src="../assets/projects/youtube-categories.png" width="1920" height="576" loading="lazy" alt="Top five trending categories in each of four countries"></figure>
+
+      <h2>Orchestration</h2>
+      <p>Step Functions runs the stages in order. Temporary errors are retried with backoff, a real failure stops the run and sends an email.</p>
+      <pre tabindex="0" aria-label="Code from infra/state_machine.asl.json"><code>"Retry": [
+  {
+    "ErrorEquals": ["RetryableError", "Lambda.ServiceException", "Lambda.TooManyRequestsException", "States.Timeout"],
+    "IntervalSeconds": 10, "BackoffRate": 3, "MaxAttempts": 4, "JitterStrategy": "FULL"
+  }
+]</code></pre>
+      <p class="src"><a href="https://github.com/pratik2507/youtube-trending-pipeline-aws/blob/main/infra/state_machine.asl.json#L17" target="_blank" rel="noopener">infra/state_machine.asl.json ↗</a></p>
+
+      <h2>What I would change next</h2>
+      <p>Glue re-reads all of Bronze on every run. That is fine at this size, but with years of history it should process only the new dates.</p>
     </div>
 
     <p style="margin-top:3rem;">

@@ -68,55 +68,60 @@ document.documentElement.setAttribute('data-theme',m);}catch(e){}})();
 
     <p class="eyebrow" style="color:var(--accent);display:block;margin-bottom:1rem;">Project 03 / 03</p>
     <h1 class="page-title">Flight price prediction</h1>
-    <p class="page-sub">A full modelling workflow — preprocessing, feature engineering, XGBoost tuning — shipped as a Streamlit app that returns a predicted fare.</p>
+    <p class="page-sub">A full modelling workflow: preprocessing, feature engineering and XGBoost tuning on 3 lakh real fares, with a Streamlit app on top.</p>
 
     <dl class="meta-row">
       <div><dt>Stack</dt><dd>Python · XGBoost · scikit-learn · Streamlit</dd></div>
-      <div><dt>Output</dt><dd>Deployed web app</dd></div>
+      <div><dt>Data</dt><dd>3,00,259 EaseMyTrip fares, 2022</dd></div>
       <div><dt>Type</dt><dd>Self-directed project</dd></div>
     </dl>
 
+    <p class="page-links">
+      <a class="btn btn-solid" href="https://github.com/pratik2507/flight-price-prediction" target="_blank" rel="noopener"><span>View code on GitHub ↗</span></a>
+    </p>
 
     <div class="prose">
-    <div class="callout"><p><strong>Note:</strong> code and project files are being added to GitHub; the link will appear here.</p></div>
 
       <h2>The problem</h2>
-      <p>Airfare looks random from the outside but most of the variance is
-      explainable: route, airline, how many stops, time of day, and how far
-      ahead you are booking. The goal was a model that captures that well
-      enough to be useful, and an interface someone non-technical can actually
-      use.</p>
+      <p>Airfare looks random from the outside, but much of it can be explained: cabin, route, airline, stops and how early you book. The goal was a model that captures this well enough to be useful, and an interface anyone can use.</p>
+      <figure><img src="../assets/projects/flight-app.png" width="1170" height="1630" loading="lazy" alt="The Streamlit app predicting a Delhi to Mumbai economy fare"></figure>
 
-      <h2>Feature engineering did the heavy lifting</h2>
-      <p>The raw columns were not where the signal was. Most of the gain came
-      from deriving the things that matter:</p>
-      <ul>
-        <li>Duration broken out into usable numeric form</li>
-        <li>Departure and arrival split into hour-of-day buckets</li>
-        <li>Days-until-departure as its own feature</li>
-        <li>Stop count treated as ordinal, not categorical</li>
-        <li>Airline and route encoded without exploding dimensionality</li>
-      </ul>
+      <h2>Results</h2>
+      <p>Tested on 53,633 fares from 314 flights that were kept out of training.</p>
+      <div class="tbl"><table><thead><tr><th scope="col">Model</th><th scope="col">Avg error</th><th scope="col">MAPE</th><th scope="col">R²</th></tr></thead><tbody><tr><td>Route median (baseline)</td><td>₹4,626</td><td>39.3%</td><td>0.864</td></tr><tr><td>Ridge regression</td><td>₹4,351</td><td>26.7%</td><td>0.865</td></tr><tr><td>XGBoost, default</td><td>₹2,648</td><td>15.8%</td><td>0.945</td></tr><tr class="best"><td>XGBoost, tuned</td><td>₹2,595</td><td>15.8%</td><td>0.949</td></tr></tbody></table></div>
+      <p>The R² needs care. Business fares are about eight times economy fares, so the cabin alone explains most of the variance. Inside one cabin R² is 0.71 for economy and 0.59 for business.</p>
 
-      <h2>Model</h2>
-      <p>XGBoost, tuned on the parameters that actually moved the error rather
-      than a full blind sweep. scikit-learn handled the preprocessing pipeline
-      so the exact same transformations run at prediction time — the failure
-      mode I most wanted to avoid was a model that works in the notebook and
-      drifts in the app.</p>
+      <h2>Feature engineering</h2>
+      <pre tabindex="0" aria-label="Code from src/flightprice/features.py"><code>def engineer(df: pd.DataFrame) -&gt; pd.DataFrame:
+    out = pd.DataFrame(index=df.index)
+    out["airline"] = df["airline"]
+    out["cabin"] = df["cabin"]
+    out["route"] = df["source"] + " &gt; " + df["destination"]
+    out["departure_slot"] = time_slot(df["departure_hour"])
+    out["arrival_slot"] = time_slot(df["arrival_hour"])
+    out["stops"] = df["stops"].astype(int)
+    out["duration_hours"] = df["duration_min"] / 60
+    out["days_left"] = df["days_left"].astype(int)
+    out["last_week"] = (df["days_left"] &lt;= 7).astype(int)
+    out["departure_weekday"] = pd.to_datetime(df["departure_date"]).dt.dayofweek
+    return out</code></pre>
+      <p class="src"><a href="https://github.com/pratik2507/flight-price-prediction/blob/main/src/flightprice/features.py#L29" target="_blank" rel="noopener">src/flightprice/features.py ↗</a></p>
 
-      <h2>Shipping it</h2>
-      <p>A Streamlit app takes flight details and returns a predicted price.
-      Keeping the preprocessing inside a saved pipeline meant deployment was
-      loading one artefact, not reimplementing the feature logic.</p>
+      <h2>A test that does not flatter</h2>
+      <p>The same flight number repeats across dates at similar prices. Split the rows at random and the model has nearly seen the answers: the error drops to ₹1,951 and means less. So whole flights are held out instead.</p>
+      <pre tabindex="0" aria-label="Code from src/flightprice/train.py"><code>tr, te = next(GroupShuffleSplit(1, test_size=0.2, random_state=SEED).split(fares, groups=fares["flight"]))
+train, test = fares.iloc[tr], fares.iloc[te]</code></pre>
+      <p class="src"><a href="https://github.com/pratik2507/flight-price-prediction/blob/main/src/flightprice/train.py#L67" target="_blank" rel="noopener">src/flightprice/train.py ↗</a></p>
+
+      <h2>What the data shows</h2>
+      <figure><img src="../assets/projects/flight-booking-window.png" width="1440" height="592" loading="lazy" alt="Median economy fare stays near 4,600 rupees until about two weeks before departure, then climbs past 14,000"></figure>
 
       <h2>Honest limitations</h2>
       <ul>
-        <li>Trained on historical data — it cannot see a fare war or a fuel spike</li>
-        <li>Routes thin on examples predict noticeably worse</li>
+        <li>Fares are from February and March 2022, so today's prices are different</li>
+        <li>In this data, days left and travel date move together, so the two effects cannot be separated</li>
         <li>It predicts a typical price, not the price you will be quoted</li>
       </ul>
-
     </div>
 
     <p style="margin-top:3rem;">

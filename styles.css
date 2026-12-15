@@ -918,3 +918,26 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   body::after{ display:none; }
   .reveal{ opacity:1; transform:none; }
 }
+
+/* ---------- case study: code, figures, tables ---------- */
+.proj-links{ display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; }
+.page-links{ display:flex; flex-wrap:wrap; gap:.75rem; margin:0 0 2.5rem; }
+.prose{ min-width:0; }
+.prose pre{
+  background:var(--paper); border:1px solid var(--line); border-left:2px solid var(--accent);
+  padding:1rem 1.1rem; margin:0 0 .5rem; overflow-x:auto; font-family:var(--mono); font-size:.78rem; line-height:1.6; color:var(--ink); tab-size:4;
+}
+.prose code{ font-family:var(--mono); font-size:.86em; }
+.prose pre code{ font-size:1em; }
+.prose .src{ font-family:var(--mono); font-size:.72rem; margin-bottom:1.75rem; }
+.prose .src a{ color:var(--muted); border-bottom:1px solid var(--line-2); }
+.prose .src a:hover{ color:var(--accent); }
+.prose figure{ margin:1.5rem 0 1.75rem; }
+.prose figure img{ display:block; width:100%; height:auto; background:#fff; border:1px solid var(--line); padding:.75rem; }
+.prose .tbl{ overflow-x:auto; margin-bottom:1.5rem; }
+.prose table{ width:100%; border-collapse:collapse; font-size:.88rem; }
+.prose th{ text-align:left; font-weight:500; color:var(--muted); font-family:var(--mono); font-size:.72rem; letter-spacing:.04em; }
+.prose th, .prose td{ padding:.55rem .8rem .55rem 0; border-bottom:1px solid var(--line); }
+.prose td{ color:var(--ink-2); }
+.prose td:not(:first-child), .prose th:not(:first-child){ text-align:right; white-space:nowrap; }
+.prose tr.best td{ color:var(--ink); font-weight:500; }
