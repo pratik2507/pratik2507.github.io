@@ -94,7 +94,7 @@ Ye abhi placeholder hain. `index.html` me `Ctrl+F` karke dhundho:
 
 | Dhundho | Kya karna hai |
 |---|---|
-| `your-handle` | **2 jagah** hai — apna LinkedIn username daalo (GitHub already `pratik2507` set hai) |
+| `ipratikchouhan` | ✅ LinkedIn set hai (`index.html` me 2 jagah, `script.js` me 1 jagah) |
 | `assets/portrait.jpg` | ✅ Already added. Badalni ho to usi naam se replace kar do (JPEG, 900px wide kaafi hai) |
 | `Business Analyst at YRI Science · Indore, India` | Hero banner. Job dhoondh rahe ho to `Open to business analyst roles · Indore / remote` kar lo |
 | Phone number | Site pe **nahi** hai (resume PDF me hai). Public page pe number daalne se spam calls aate hain. Chahiye to contact section me khud add kar lo |

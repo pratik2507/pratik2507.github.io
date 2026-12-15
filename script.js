@@ -276,10 +276,10 @@
       { g: 'Lab', t: 'Five KPIs, not twenty', k: 'metrics dashboard', a: { type: 'url', v: 'lab/kpi-that-matter.html' } },
       { g: 'Lab', t: 'Now',                   k: 'current', a: { type: 'url', v: 'now.html' } },
 
-      { g: 'Actions', t: 'Copy email address', k: 'mail contact', s: 'chouhanpratk990@gmail.com', a: { type: 'copy', v: 'chouhanpratk990@gmail.com' } },
+      { g: 'Actions', t: 'Copy email address', k: 'mail contact', s: 'chouhanpratik990@gmail.com', a: { type: 'copy', v: 'chouhanpratik990@gmail.com' } },
       { g: 'Actions', t: 'Download résumé',    k: 'cv pdf', a: { type: 'blank', v: 'assets/Pratik_Chouhan_Resume.pdf' } },
       { g: 'Actions', t: 'Toggle theme',       k: 'dark light mode', s: '⇧ D', a: { type: 'theme' } },
-      { g: 'Actions', t: 'Open LinkedIn',      k: 'social profile', a: { type: 'blank', v: 'https://www.linkedin.com/in/your-handle' } },
+      { g: 'Actions', t: 'Open LinkedIn',      k: 'social profile', a: { type: 'blank', v: 'https://www.linkedin.com/in/ipratikchouhan/' } },
       { g: 'Actions', t: 'Open GitHub',        k: 'code repos', a: { type: 'blank', v: 'https://github.com/pratik2507' } }
     ];
 
