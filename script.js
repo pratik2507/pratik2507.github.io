@@ -1,10 +1,9 @@
-/* Shared by every page: theme, menu, search, copy button, clock. No libraries. */
+/* Shared by every page: theme, menu, search, copy button. No libraries, no timers. */
 (function () {
   'use strict';
   var root = document.documentElement, BASE = document.body.getAttribute('data-base') || '';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* theme: follow the system until the visitor chooses */
   var themeBtn = $('#themeBtn');
@@ -12,7 +11,6 @@
     root.setAttribute('data-theme', mode);
     themeBtn.setAttribute('aria-label', mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
     if (save) { try { localStorage.setItem('pc-theme', mode); } catch (e) {} }
-    document.dispatchEvent(new Event('themechange'));
   }
   function toggleTheme() { setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true); }
   setTheme(root.getAttribute('data-theme'), false);
@@ -50,20 +48,15 @@
   }
   $$('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { copy(b.getAttribute('data-copy')); }); });
 
-  /* Indore time */
-  var clock = $('#clock');
-  function tick() { clock.textContent = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' }).format(new Date()); }
-  tick(); setInterval(tick, 20000);
-
   /* search */
   var GH = 'https://github.com/pratik2507';
   var ITEMS = [
     ['Projects', 'Ola ride analytics', 'sql excel power bi case study', 'projects/ola-analytics.html'],
     ['Projects', 'YouTube trending pipeline', 'aws s3 lambda glue spark case study', 'projects/youtube-pipeline.html'],
     ['Projects', 'Flight price prediction', 'python xgboost machine learning case study', 'projects/flight-price.html'],
-    ['Demos', 'Explore ride demand', 'ola chart hour', 'index.html#ola'],
-    ['Demos', 'Follow rows through the pipeline', 'youtube', 'index.html#youtube'],
-    ['Demos', 'Predict a flight price', 'fare calculator', 'index.html#flight'],
+    ['Live demos', 'Ride dashboard', 'ola chart power bi kpi sql', 'index.html#ola'],
+    ['Live demos', 'Pipeline architecture', 'youtube aws', 'index.html#youtube'],
+    ['Live demos', 'Flight price model', 'fare calculator', 'index.html#flight'],
     ['Code on GitHub', 'Ola ride analytics code', 'github repo', GH + '/ola-ride-analytics'],
     ['Code on GitHub', 'YouTube pipeline code', 'github repo', GH + '/youtube-trending-pipeline-aws'],
     ['Code on GitHub', 'Flight price code', 'github repo', GH + '/flight-price-prediction'],
@@ -103,7 +96,7 @@
     if (v === 'theme') toggleTheme();
     else if (v === 'copy') copy('chouhanpratik990@gmail.com');
     else if (/^https|\.pdf$/.test(v)) window.open(/^https/.test(v) ? v : BASE + v, '_blank', 'noopener');
-    else if (v.indexOf('index.html#') === 0 && $('#sheet')) { var t = $(v.slice(10)); if (t) t.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); }
+    else if (v.indexOf('index.html#') === 0 && $('main.home')) { var t = $(v.slice(10)); if (t) t.scrollIntoView(); }
     else location.href = BASE + v;
   }
   $('#cmdkBtn').addEventListener('click', open);

@@ -1,229 +1,155 @@
-/* Home page: the sheet you can fix, and three demos that run on project output in assets/data. */
+/* Home page demos. Everything is drawn once per click: no timers, no animation, no canvas. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var inr = function (n) { return '₹' + Math.round(n).toLocaleString('en-IN'); };
   var num = function (n) { return Math.round(n).toLocaleString('en-IN'); };
-
-  /* a row of choice buttons; returns a function that redraws it */
-  function choices(box, get, set) {
-    return function draw(items) {
-      box.innerHTML = '';
-      items.forEach(function (it) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.className = 'chip'; b.innerHTML = it[1]; b.setAttribute('aria-pressed', String(it[0] === get()));
-        b.addEventListener('click', function () {
-          set(it[0]);
-          $$('.chip', box).forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
-        });
-        box.appendChild(b);
-      });
-    };
+  var inr = function (n) { return '₹' + num(n); };
+  var pct = function (x) { return (100 * x).toFixed(1) + '%'; };
+  var get = function (f) { return fetch('assets/data/' + f + '?v=20261216c').then(function (r) { if (!r.ok) throw new Error(f); return r.json(); }); };
+  var failed = function (panel) { return function (e) { console.error(e); $('.foot-note', panel).textContent = 'The demo data did not load. Refresh the page to try again.'; }; };
+  function near(el, start) {
+    var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); start(); } }, { rootMargin: '600px' });
+    o.observe(el);
   }
-  /* load a demo shortly before it scrolls into view */
-  function whenNear(el, file, start) {
-    var seen = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return;
-      seen.disconnect();
-      fetch('assets/data/' + file + '?v=20261216').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(start)
-        .catch(function () { var p = $('.demo-src', el); p.textContent = 'The demo data did not load. Refresh the page to try again.'; });
-    }, { rootMargin: '500px' });
-    seen.observe(el);
-  }
-
-  /* ---------- the sheet ---------- */
-  (function () {
-    var rows = $$('#sheetRows tr'), btns = $$('#fixes .fix'), on = {}, timers = [];
-    var has = function (r, k) { return (' ' + r.getAttribute('data-k') + ' ').indexOf(' ' + k + ' ') > -1; };
-    function draw() {
-      var sum = 0;
-      rows.forEach(function (r) {
-        var c = r.children, gone = (has(r, 'dupe') && on.dupe) || (has(r, 'test') && on.test), n = +r.getAttribute('data-n');
-        var text = has(r, 'text'), asText = text && !on.text;
-        r.classList.toggle('gone', gone);
-        if (!gone && !asText) sum += n;                    /* a spreadsheet skips numbers stored as text */
-        c[1].className = !gone && (has(r, 'dupe') || has(r, 'test')) ? 'bad' : '';
-        [[c[2], 'date'], [c[3], 'label']].forEach(function (p) {
-          p[0].textContent = p[0].getAttribute(on.tidy ? 'data-ok' : 'data-raw');
-          p[0].className = has(r, p[1]) ? (on.tidy ? 'good' : 'doubt') : '';
-        });
-        c[4].textContent = c[4].getAttribute(text && on.text ? 'data-ok' : 'data-raw');
-        c[4].className = 'num' + (asText ? ' astext bad' : text ? ' good' : '');
-      });
-      var left = btns.filter(function (b) { return !on[b.getAttribute('data-fix')]; }).length, right = sum === 839;
-      $('#sheetTotal').textContent = inr(sum);
-      $('#sheetTotal').className = 'num ' + (right ? 'good' : 'bad');
-      $('#sheetNote').textContent = right ? (left ? 'Correct total. One fix left, so reports by date and vehicle work too.' : 'It adds up now.')
-        : 'Wrong, and nothing in the sheet says so.';
-      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(!!on[b.getAttribute('data-fix')])); });
-      $('#sheetReset').textContent = left ? 'Fix everything' : 'Undo all fixes';
+  /* tabs: click, or arrow keys */
+  function tabs(list, onPick) {
+    var all = $$('[role=tab]', list);
+    function pick(t, focus) {
+      all.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+      if (focus) t.focus(); if (onPick) onPick(t);
     }
-    function stop() { timers.forEach(clearTimeout); timers = []; }
-    function play(wait) {
-      stop();
-      ['dupe', 'test', 'text', 'tidy'].filter(function (k) { return !on[k]; }).forEach(function (k, i) {
-        if (calm) { on[k] = true; return; }
-        timers.push(setTimeout(function () { on[k] = true; draw(); }, wait + i * 1100));
-      });
-      draw();
-    }
-    btns.forEach(function (b) { b.addEventListener('click', function () { stop(); var k = b.getAttribute('data-fix'); on[k] = !on[k]; draw(); }); });
-    $('#sheetReset').addEventListener('click', function () {
-      if (btns.some(function (b) { return !on[b.getAttribute('data-fix')]; })) play(150); else { stop(); on = {}; draw(); }
+    list.addEventListener('click', function (e) { var t = e.target.closest('[role=tab]'); if (t) pick(t); });
+    list.addEventListener('keydown', function (e) {
+      var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
+      e.preventDefault(); pick(all[(all.indexOf(document.activeElement) + d + all.length) % all.length], true);
     });
-    draw(); play(2200);
+  }
+  tabs($('#ytPanel .flow'));
+
+  /* ---------- ride dashboard ---------- */
+  var panel = $('#olaPanel');
+  tabs($('.tabs', panel), function (t) { $('#olaFilters').hidden = t.id === 't-clean'; });
+
+  near(panel, function () { get('rides.json').then(function (D) {
+    var M = ['b', 'c', 'r', 'n', 'd', 'u'], DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], FULL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    var fV = $('#fV'), fD = $('#fD'), fH = $('#fH'), hour = function (h) { return (h % 12 || 12) + (h < 12 ? ' am' : ' pm'); };
+    D.v.slice().sort().forEach(function (v) { fV.add(new Option(v, D.v.indexOf(v))); });
+    for (var i = 0; i < 24; i++) fH.add(new Option(hour(i), i));
+    var dayOk = function (d, w) { return d === '' || (d === 'wk' ? w < 5 : d === 'we' ? w > 4 : +d === w); };
+
+    /* sum the 840 cells (vehicle x weekday x hour) that pass the filters, grouped by "by" */
+    function sum(f, by) {
+      var out = {};
+      for (var v = 0; v < 5; v++) { if (f.v !== '' && +f.v !== v) continue;
+        for (var w = 0; w < 7; w++) { if (!dayOk(f.d, w)) continue;
+          for (var h = 0; h < 24; h++) { if (f.h !== '' && +f.h !== h) continue;
+            var k = by === 'v' ? v : by === 'h' ? h : by === 'wh' ? w * 24 + h : 0, o = out[k] || (out[k] = { b: 0, c: 0, r: 0, n: 0, d: 0, u: 0 }), x = v * 168 + w * 24 + h;
+            for (var m = 0; m < 6; m++) o[M[m]] += D[M[m]][x];
+          } } }
+      return out;
+    }
+    var ALL = sum({ v: '', d: '', h: '' })[0];
+
+    /* build the marks once; later only their values change */
+    var bars = $('#dBars'), heat = $('#dHeat'), B = [], H = [], VR = [], LR = [], frag = document.createDocumentFragment();
+    for (i = 0; i < 24; i++) { var b = document.createElement('button'); b.type = 'button'; b.dataset.h = i; b.appendChild(document.createElement('i')); B.push(b); frag.appendChild(b); }
+    bars.appendChild(frag); frag = document.createDocumentFragment();
+    for (var w = 0; w < 7; w++) { var l = document.createElement('b'); l.textContent = DAYS[w]; frag.appendChild(l); for (var h = 0; h < 24; h++) { var c = document.createElement('i'); c.dataset.k = w * 24 + h; H.push(c); frag.appendChild(c); } }
+    heat.appendChild(frag);
+    function row(body, name, click) {
+      var tr = document.createElement('tr'); tr.innerHTML = '<td></td><td></td><td></td><td class="w"><i></i></td>';
+      if (click) { var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = name; bt.addEventListener('click', click); tr.cells[0].appendChild(bt); } else tr.cells[0].textContent = name;
+      body.appendChild(tr); return tr;
+    }
+    var rev = sum({ v: '', d: '', h: '' }, 'v');
+    D.v.map(function (v, k) { return k; }).sort(function (a, b) { return rev[b].r - rev[a].r; }).forEach(function (k) { VR[k] = row($('#dVeh'), D.v[k], function () { fV.value = fV.value === String(k) ? '' : k; draw(); }); });
+    [['n', 'No driver found'], ['d', 'Cancelled by driver'], ['u', 'Cancelled by customer']].forEach(function (x) { var r = row($('#dLost'), x[1]); r.dataset.m = x[0]; LR.push(r); });
+
+    function set(id, text, small, good) { $('#' + id).textContent = text; var s = $('#' + id + 's'); s.textContent = small || ''; s.className = good === undefined ? '' : good ? 'up' : 'down'; }
+    function draw() {
+      var f = { v: fV.value, d: fD.value, h: fH.value }, on = f.v !== '' || f.d !== '' || f.h !== '', T = sum(f)[0], a = T.c / T.b, A = ALL.c / ALL.b, fare = T.r / T.c, F = ALL.r / ALL.c, lost = T.b - T.c;
+      set('k0', num(T.b), on ? pct(T.b / ALL.b) + ' of all' : ''); set('k1', pct(a), on ? (a >= A ? '+' : '−') + Math.abs(100 * (a - A)).toFixed(1) + ' points vs all' : '', on ? a >= A : undefined);
+      set('k2', inr(T.r), on ? pct(T.r / ALL.r) + ' of all' : ''); set('k3', inr(fare), on ? (fare >= F ? '+' : '−') + inr(Math.abs(fare - F)) + ' vs all' : ''); set('k4', num(lost), on ? pct(lost / T.b) + ' of these' : '31.5% of all');
+      var s = sum({ v: f.v, d: f.d, h: '' }, 'h'), top = 0, k; for (k = 0; k < 24; k++) top = Math.max(top, s[k].b);
+      bars.classList.toggle('has', f.h !== '');
+      B.forEach(function (b, k) { b.firstChild.style.setProperty('--v', (s[k].b / top).toFixed(3)); b.setAttribute('aria-pressed', String(f.h === String(k))); var t = hour(k) + ', ' + num(s[k].b) + ' bookings'; b.title = t; b.setAttribute('aria-label', t); });
+      var V = sum({ v: '', d: f.d, h: f.h }, 'v'), most = Math.max.apply(null, Object.keys(V).map(function (k) { return V[k].r; }));
+      VR.forEach(function (r, k) { r.cells[1].textContent = inr(V[k].r); r.cells[2].textContent = inr(V[k].r / V[k].c); r.cells[3].firstChild.style.setProperty('--v', (V[k].r / most).toFixed(3)); r.className = f.v === String(k) ? 'on' : ''; });
+      var W = sum({ v: f.v, d: '', h: '' }, 'wh'), hot = 0; for (k in W) hot = Math.max(hot, W[k].b);
+      H.forEach(function (c, k) { c.style.setProperty('--a', (W[k].b / hot * .95).toFixed(2)); c.title = DAYS[k / 24 | 0] + ' ' + hour(k % 24) + ', ' + num(W[k].b) + ' bookings'; c.className = f.h === String(k % 24) && f.d === String(k / 24 | 0) ? 'on' : ''; });
+      LR.forEach(function (r) { var x = T[r.dataset.m]; r.cells[1].textContent = num(x); r.cells[2].textContent = pct(x / T.b); r.cells[3].firstChild.style.setProperty('--v', (x / T.b / .25 > 1 ? 1 : x / T.b / .25).toFixed(3)); });
+      $('#fReset').disabled = !on;
+      var q = [];
+      if (f.v !== '') q.push("vehicle_type = '" + D.v[+f.v] + "'");
+      if (f.d === 'wk' || f.d === 'we') q.push("day_type = '" + (f.d === 'wk' ? 'Weekday' : 'Weekend') + "'"); else if (f.d !== '') q.push("weekday = '" + DAYS[+f.d] + "'");
+      if (f.h !== '') q.push('hour = ' + f.h);
+      SQL = 'SELECT COUNT(*)                            AS bookings,\n       ROUND(100.0 * AVG(is_completed), 1) AS completed_pct,\n       SUM(fare)                           AS revenue,\n       ROUND(AVG(fare), 1)                 AS avg_fare,\n       SUM(NOT is_completed)               AS lost\nFROM v_rides' + (q.length ? '\nWHERE ' + q.join('\n  AND ') : '') + ';';
+      $('#sqlText').textContent = SQL;
+      $('#sqlRow').innerHTML = [num(T.b), (100 * a).toFixed(1), num(T.r), fare.toFixed(1), num(lost)].map(function (x) { return '<td class="num">' + x + '</td>'; }).join('');
+    }
+    var SQL = '';
+    [fV, fD, fH].forEach(function (s) { s.addEventListener('change', draw); });
+    bars.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { fH.value = fH.value === b.dataset.h ? '' : b.dataset.h; draw(); } });
+    heat.addEventListener('click', function (e) { var k = e.target.dataset.k; if (k === undefined) return; var same = e.target.className === 'on'; fD.value = same ? '' : k / 24 | 0; fH.value = same ? '' : k % 24; draw(); });
+    $('#fReset').addEventListener('click', function () { fV.value = fD.value = fH.value = ''; draw(); });
+    $('#sqlCopy').addEventListener('click', function () { var b = this; navigator.clipboard.writeText(SQL).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy SQL'; }, 1500); }); });
+    draw();
+  }).catch(failed(panel)); });
+
+  /* ---------- data cleaning ---------- */
+  (function () {
+    var rows = $$('#cRows tr'), boxes = $$('[data-fix]'), T = $('#cTotal');
+    function draw() {
+      var on = {}, sum = 0; boxes.forEach(function (b) { on[b.dataset.fix] = b.checked; });
+      rows.forEach(function (r) {
+        var has = function (k) { return r.dataset.k.split(' ').indexOf(k) > -1; }, c = r.cells, gone = (has('dupe') && on.dupe) || (has('test') && on.test), asText = has('text') && !on.text;
+        r.className = gone ? 'gone' : ''; if (!gone && !asText) sum += +r.dataset.n;          /* a spreadsheet skips numbers stored as text */
+        c[0].className = !gone && (has('dupe') || has('test')) ? 'bad' : '';
+        [[1, 'date'], [2, 'label']].forEach(function (p) { c[p[0]].textContent = c[p[0]].getAttribute(on.tidy ? 'data-ok' : 'data-raw'); c[p[0]].className = has(p[1]) ? (on.tidy ? 'ok' : 'bad') : ''; });
+        c[3].textContent = c[3].getAttribute(has('text') && on.text ? 'data-ok' : 'data-raw'); c[3].className = 'num' + (asText ? ' astext bad' : has('text') ? ' ok' : '');
+      });
+      var left = boxes.filter(function (b) { return !b.checked; }).length;
+      T.className = 'total ' + (sum === 839 ? 'ok' : 'bad'); T.children[1].textContent = inr(sum);
+      T.children[2].textContent = sum !== 839 ? 'Wrong, and nothing in the sheet says so.' : left ? 'Correct total. One fix left for reports by date and vehicle.' : 'It adds up now.';
+    }
+    boxes.forEach(function (b) { b.checked = false; b.addEventListener('change', draw); }); draw();
   })();
 
-  /* ---------- ola ---------- */
-  whenNear($('#olaDemo'), 'ola.json', function (D) {
-    var st = { v: 'All', d: 'All', m: 'b', h: null }, box = $('#olaBars'), bars = [];
-    var hour = function (h) { return (h % 12 || 12) + (h < 12 ? ' am' : ' pm'); };
-    function series() {
-      var days = st.d === 'All' ? ['Weekday', 'Weekend'] : [st.d], vs = st.v === 'All' ? D.vehicles : [st.v];
-      var nd = days.reduce(function (a, d) { return a + D.days[d]; }, 0);
-      return Array.from({ length: 24 }, function (_, h) {
-        var b = 0, c = 0, r = 0;
-        days.forEach(function (d) { vs.forEach(function (v) { var x = D.rows[d + '|' + v]; b += x[0][h]; c += x[1][h]; r += x[2][h]; }); });
-        return { b: b / nd, c: b ? c / b : 0, f: c ? r / c : 0, n: b };
-      });
-    }
-    var show = { b: function (x) { return x.b.toFixed(1); }, f: function (x) { return inr(x.f); }, c: function (x) { return Math.round(100 * x.c) + '%'; } };
-    for (var h = 0; h < 24; h++) (function (h) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'bar';
-      b.addEventListener('click', function () { st.h = h; draw(); }); b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { st.h = h; draw(); } });
-      box.appendChild(b); bars.push(b);
-    })(h);
-    function peak(s) { return s.reduce(function (a, x, i) { return (st.m === 'c' ? x.c < s[a].c : x[st.m] > s[a][st.m]) ? i : a; }, 0); }
-    function draw() {
-      var s = series(), p = peak(s), top = st.m === 'c' ? 1 : Math.max.apply(null, s.map(function (x) { return x[st.m]; }));
-      if (st.h === null) st.h = p;
-      bars.forEach(function (b, i) { b.style.setProperty('--v', s[i][st.m] / top); b.setAttribute('aria-pressed', String(i === st.h)); b.setAttribute('aria-label', hour(i) + ', ' + show[st.m](s[i])); });
-      var x = s[st.h], who = st.v === 'All' ? 'all vehicles' : st.v, when = st.d === 'All' ? 'an average day' : 'a ' + st.d.toLowerCase();
-      var word = { b: 'Busiest hour', f: 'Highest average fare', c: 'Lowest completion' }[st.m];
-      $('#olaSay').innerHTML = '<b>' + hour(st.h) + '</b>, ' + who + ', on ' + when + ': ' + x.b.toFixed(1) + ' bookings, ' + Math.round(100 * x.c) + '% completed, ' + inr(x.f) + ' average fare. ' +
-        (st.h === p ? '<b>' + word + ' for this view.</b>' : word + ' is ' + hour(p) + ' (' + show[st.m](s[p]) + ').');
-    }
-    var pick = function (k) { return function (v) { st[k] = v; st.h = null; draw(); }; };
-    choices($('#olaVeh'), function () { return st.v; }, pick('v'))([['All', 'All vehicles']].concat(D.vehicles.map(function (v) { return [v, v]; })));
-    choices($('#olaDay'), function () { return st.d; }, pick('d'))([['All', 'Every day'], ['Weekday', 'Weekdays'], ['Weekend', 'Weekends']]);
-    choices($('#olaMet'), function () { return st.m; }, pick('m'))([['b', 'Bookings'], ['f', 'Average fare'], ['c', 'Completed']]);
-    draw();
-  });
-
-  /* ---------- youtube ---------- */
-  whenNear($('#ytDemo'), 'youtube.json', function (D) {
-    var NAMES = { IN: 'India', US: 'United States', GB: 'United Kingdom', CA: 'Canada' }, geo = 'IN', step = 1, cv = $('#ytCanvas'), g = cv.getContext('2d');
-    var cells = [], labels = [], raf = 0, t0 = 0, timers = [], auto = true;
-    var css = function (n) { return getComputedStyle(cv).getPropertyValue(n).trim(); };
-    function build() {
-      var y = D[geo], q = Object.keys(y.quarantine).reduce(function (a, k) { return a + y.quarantine[k]; }, 0);
-      cells = [];
-      var add = function (type, count, cat) { for (var i = 0, n = Math.max(count ? 1 : 0, Math.round(count / 100)); i < n; i++) cells.push({ t: type, c: cat }); };
-      y.categories.forEach(function (c, i) { add('ok', c[1], i); }); add('dup', y.duplicates); add('bad', q);
-      var seed = 7; cells.forEach(function (c) { seed = (seed * 16807) % 2147483647; c.o = seed; });       /* same shuffle every time */
-      cells.sort(function (a, b) { return a.o - b.o; });
-    }
-    function layout(first) {
-      var W = cv.clientWidth, H = cv.clientHeight, small = W < 560, y = D[geo], q = Object.keys(y.quarantine).reduce(function (a, k) { return a + y.quarantine[k]; }, 0);
-      labels = []; var put = function (c, x, yy, s) { c.x1 = x; c.y1 = yy; c.s1 = s; };
-      if (step < 3) {
-        var mainW = step === 1 ? W : small ? W : W * .66, mainH = small && step === 2 ? H * .66 : H, ok = step === 1 ? cells : cells.filter(function (c) { return c.t === 'ok'; });
-        var p = Math.floor(Math.sqrt(mainW * (mainH - 30) / ok.length)), cols = Math.floor(mainW / p); while (Math.ceil(ok.length / cols) * p > mainH - 30) { p -= .25; cols = Math.floor(mainW / p); }
-        labels.push([step === 1 ? num(y.raw) + ' rows as collected' : num(y.silver) + ' good rows', 0, 16]);
-        ok.forEach(function (c, i) { put(c, (i % cols) * p, 30 + Math.floor(i / cols) * p, p - Math.max(1.5, p * .14)); });
-        if (step === 2) {
-          var x0 = small ? 0 : W * .71, w = W - x0, y0 = small ? H * .7 : 0, pp = Math.min(p, 16), cc = Math.floor(w / pp);
-          [['dup', num(y.duplicates) + (small ? ' repeated' : ' repeated rows')], ['bad', num(q) + (small ? ' broken, set aside' : ' broken rows, set aside')]].forEach(function (b, k) {
-            var xx = small ? x0 + k * W * .5 : x0, yy = small ? y0 : y0 + k * H * .5, ccc = small ? Math.floor(W * .46 / pp) : cc;
-            labels.push([b[1], xx, yy + 16]);
-            cells.filter(function (c) { return c.t === b[0]; }).forEach(function (c, i) { put(c, xx + (i % ccc) * pp, yy + 30 + Math.floor(i / ccc) * pp, pp - 2); });
-          });
-        }
-      } else {
-        var lab = small ? 0 : 170, rowH = H / y.categories.length, most = Math.max.apply(null, y.categories.map(function (c) { return Math.round(c[1] / 100); }));
-        var lines = small ? 4 : 3, barW = W - lab - 64, per = Math.ceil(most / lines), s = Math.min(barW / per, (rowH - (small ? 26 : 10)) / lines);
-        y.categories.forEach(function (c, k) {
-          var top = k * rowH + (small ? 22 : (rowH - lines * s) / 2), mine = cells.filter(function (x) { return x.t === 'ok' && x.c === k; });
-          mine.forEach(function (x, i) { put(x, lab + Math.floor(i / lines) * s, top + (i % lines) * s, s - Math.max(1.2, s * .14)); });
-          var share = Math.round(100 * c[1] / y.silver) + '%';
-          labels.push([small ? c[0] + ', ' + share : c[0], 0, small ? k * rowH + 15 : k * rowH + rowH / 2 + 5]);
-          if (!small) labels.push([share, lab + Math.ceil(mine.length / lines) * s + 10, k * rowH + rowH / 2 + 5, true]);
-        });
-        cells.forEach(function (c) { if (c.t !== 'ok') put(c, W + 20, H / 2, 4); });
-      }
-      cells.forEach(function (c) { if (first || c.x === undefined) { c.x = c.x1; c.y = c.y1; c.s = c.s1; } c.x0 = c.x; c.y0 = c.y; c.s0 = c.s; });
-    }
-    function paint(now) {
-      var k = calm ? 1 : Math.min(1, (now - t0) / 1000), W = cv.clientWidth, H = cv.clientHeight, r = window.devicePixelRatio || 1;
-      if (cv.width !== Math.round(W * r) || cv.height !== Math.round(H * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
-      g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H);
-      var col = { plain: css('--ink-2'), ok: css('--mark'), dup: css('--yellow'), bad: css('--bad') }, dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      cells.forEach(function (c, i) {
-        var d = Math.min(1, Math.max(0, k * 1.35 - .35 * (i / cells.length))), e = 1 - Math.pow(1 - d, 3);
-        c.x = c.x0 + (c.x1 - c.x0) * e; c.y = c.y0 + (c.y1 - c.y0) * e; c.s = c.s0 + (c.s1 - c.s0) * e;
-        g.fillStyle = step === 1 ? col.plain : c.t === 'bad' ? (dark ? '#ff6f5e' : '#11291f') : col[c.t]; g.globalAlpha = step === 1 ? .55 : 1;
-        g.fillRect(c.x, c.y, Math.max(.5, c.s), Math.max(.5, c.s));
-      });
-      g.globalAlpha = k; g.font = '600 15px Archivo, sans-serif'; g.fillStyle = css('--ink');
-      labels.forEach(function (l) { g.fillText(l[0], l[1], l[2]); }); g.globalAlpha = 1;
-      if (k < 1) raf = requestAnimationFrame(paint);
-    }
-    function say() {
-      var y = D[geo], q = y.quarantine, t = y.categories[0], out = Math.round(1000 * (y.raw - y.silver) / y.raw) / 10;
-      var bad = (q.invalid_video_id ? q.invalid_video_id + ' lost their video id when the file was opened in Excel. ' : '');
-      $('#ytSay').innerHTML = step === 1 ? '<b>Collect.</b> ' + (geo === 'US' || geo === 'GB' ? 'The ' : '') + NAMES[geo] + ' has ' + num(y.raw) + ' rows. They look the same, and that is the problem.'
-        : step === 2 ? '<b>Check.</b> ' + (out < .1 ? 'Less than 0.1' : out) + '% of the rows would have distorted the results. ' + bad + 'Every one is counted before it is taken out.'
-        : '<b>Summarise.</b> ' + t[0] + ' takes ' + Math.round(100 * t[1] / y.silver) + '% of the trending list in ' + (geo === 'US' || geo === 'GB' ? 'the ' : '') + NAMES[geo] + '. A video stays listed for ' + y.days + ' days on average.';
-      cv.setAttribute('aria-label', $('#ytSay').textContent);
-    }
-    function move(first) { cancelAnimationFrame(raf); layout(first); say(); t0 = performance.now(); raf = requestAnimationFrame(paint); }
-    var drawSteps = choices($('#ytStep'), function () { return step; }, function (v) { halt(); step = v; move(); });
-    var steps = [[1, '<b>1</b>Collect'], [2, '<b>2</b>Check'], [3, '<b>3</b>Summarise']];
-    function halt() { auto = false; timers.forEach(clearTimeout); }
-    choices($('#ytGeo'), function () { return geo; }, function (v) { halt(); geo = v; build(); move(true); })(Object.keys(NAMES).map(function (k) { return [k, NAMES[k]]; }));
-    drawSteps(steps); build(); move(true);
-    /* play the three steps once, when the demo is on screen */
-    new IntersectionObserver(function (es, o) {
-      if (!es[0].isIntersecting) return; o.disconnect(); if (!auto || calm) return;
-      [2, 3].forEach(function (s, i) { timers.push(setTimeout(function () { step = s; drawSteps(steps); move(); }, 1500 + i * 3200)); });
-    }, { threshold: .55 }).observe(cv);
-    var w = 0; new ResizeObserver(function () { if (cv.clientWidth !== w) { w = cv.clientWidth; move(true); } }).observe(cv);
-    document.addEventListener('themechange', function () { move(true); });
-    if (document.fonts) document.fonts.ready.then(function () { move(true); });
-  });
-
-  /* ---------- flight ---------- */
-  whenNear($('#flyDemo'), 'flight.json', function (D) {
-    var C = D.cities, st = { f: C.indexOf('Delhi'), t: C.indexOf('Mumbai'), c: 'E', s: 0, a: 'Indigo', d: 21 };
-    var from = $('#flyFrom'), to = $('#flyTo'), range = $('#flyDays'), svg = $('#flyCurve'), STOPS = ['Non-stop', '1 stop', '2 or more stops'];
-    C.forEach(function (c, i) { from.add(new Option(c, i)); to.add(new Option(c, i)); });
-    var trip = function () { return D.grid[st.c + '|' + st.f + st.t] || {}; };
-    var dCab = choices($('#flyCabin'), function () { return st.c; }, function (v) { st.c = v; fit(); });
-    var dStop = choices($('#flyStops'), function () { return st.s; }, function (v) { st.s = v; fit(); });
-    var dAir = choices($('#flyAir'), function () { return st.a; }, function (v) { st.a = v; draw(); });
-    function fit() {                                            /* keep only choices that exist for this trip */
-      from.value = st.f; to.value = st.t;
-      Array.from(to.options).forEach(function (o, i) { o.disabled = i === st.f; }); Array.from(from.options).forEach(function (o, i) { o.disabled = i === st.t; });
-      var T = trip(), stops = [0, 1, 2].filter(function (s) { return Object.keys(T).some(function (a) { return T[a][s]; }); });
-      if (stops.indexOf(st.s) < 0) st.s = stops[0];
-      var air = Object.keys(T).filter(function (a) { return T[a][st.s]; }); if (air.indexOf(st.a) < 0) st.a = air[0];
-      dCab([['E', 'Economy'], ['B', 'Business']]); dStop(stops.map(function (s) { return [s, STOPS[s]]; })); dAir(air.map(function (a) { return [a, a === 'GO FIRST' ? 'Go First' : a === 'Indigo' ? 'IndiGo' : a]; })); draw();
+  /* ---------- flight prices ---------- */
+  var fly = $('#flyPanel');
+  near(fly, function () {
+    var C = ['Bangalore', 'Chennai', 'Delhi', 'Hyderabad', 'Kolkata', 'Mumbai'], BAND = { B: [.806, 1.216], E: [.767, 1.325] }, NICE = { 'GO FIRST': 'Go First', Indigo: 'IndiGo' };
+    var from = $('#aFrom'), to = $('#aTo'), cab = $('#aCab'), stop = $('#aStop'), days = $('#aDays'), list = $('#aList'), svg = $('#aCurve'), air = 'Indigo', data = null, width = 600;
+    C.forEach(function (c, i) { from.add(new Option(c, i)); to.add(new Option(c, i)); }); from.value = 2; to.value = 5;
+    var name = function (a) { return NICE[a] || a; }, time = function (m) { return (m / 60 | 0) + ' h ' + (m % 60) + ' min'; };
+    var cache = {};
+    function city() { var c = C[+from.value].toLowerCase(); return (cache[c] || (cache[c] = get('fares-' + c + '.json'))).then(function (d) { if (C[+from.value].toLowerCase() === c) { data = d; trip(); } }).catch(failed(fly)); }
+    function trip() {                                              /* offer only the stops that exist for this trip */
+      Array.from(to.options).forEach(function (o, i) { o.disabled = i === +from.value; });
+      var T = data[cab.value + '|' + to.value] || {}, was = stop.value, have = [0, 1, 2].filter(function (s) { return Object.keys(T).some(function (a) { return T[a][s]; }); });
+      stop.innerHTML = ''; have.forEach(function (s) { stop.add(new Option(['Non-stop', '1 stop', '2 or more'][s], s)); }); if (have.indexOf(+was) > -1 && was !== '') stop.value = was; draw();
     }
     function draw() {
-      var r = trip()[st.a][st.s], p = r.slice(1), v = p[st.d - 1], b = D.band[st.c === 'E' ? 'Economy' : 'Business'], m = r[0];
-      $('#flyPrice').textContent = inr(v);
-      $('#flyRange').textContent = '8 in 10 fares like this fall between ' + inr(v * b[0]) + ' and ' + inr(v * b[1]) + '. Takes ' + Math.floor(m / 60) + ' h ' + (m % 60) + ' min.';
-      $('#flyDaysOut').textContent = st.d + (st.d === 1 ? ' day' : ' days'); range.setAttribute('aria-valuetext', st.d + ' days, ' + inr(v));
-      var W = svg.clientWidth || 360, H = 120, top = Math.max.apply(null, p) * 1.08, X = function (d) { return 8 + (d - 1) / 48 * (W - 16); }, Y = function (q) { return H - 18 - q / top * (H - 30); };
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      svg.innerHTML = '<line class="gd" x1="0" x2="' + W + '" y1="' + (H - 18) + '" y2="' + (H - 18) + '"/><path class="ln" d="' + p.map(function (q, i) { return (i ? 'L' : 'M') + X(i + 1).toFixed(1) + ' ' + Y(q).toFixed(1); }).join('') + '"/>' +
-        '<circle class="dot" r="8" cx="' + X(st.d) + '" cy="' + Y(v) + '"/><text x="8" y="' + (H - 2) + '">1 day before</text><text x="' + (W - 8) + '" y="' + (H - 2) + '" text-anchor="end">49 days before</text>';
+      var T = data[cab.value + '|' + to.value], s = stop.value, d = +days.value, A = Object.keys(T).filter(function (a) { return T[a][s]; }).map(function (a) { return { a: a, m: T[a][s][0], p: T[a][s][d] }; }).sort(function (x, y) { return x.p - y.p; });
+      if (!A.some(function (x) { return x.a === air; })) air = A[0].a;
+      var R = T[air][s].slice(1), v = R[d - 1], b = BAND[cab.value], low = R.indexOf(Math.min.apply(null, R)), most = A[A.length - 1].p;
+      $('#aDaysO').textContent = d; days.setAttribute('aria-valuetext', d + (d === 1 ? ' day' : ' days'));
+      $('#aName').textContent = name(air) + ', ' + C[+from.value] + ' to ' + C[+to.value]; $('#aPrice').textContent = inr(v);
+      $('#aSay').textContent = '8 in 10 fares like this fall between ' + inr(v * b[0]) + ' and ' + inr(v * b[1]) + '. ' + (v > R[low] * 1.05 ? 'The lowest prediction is ' + inr(R[low]) + ', when booked ' + (low + 1) + ' days ahead.' : 'This is close to the lowest price the model predicts.');
+      list.innerHTML = ''; A.forEach(function (x) {
+        var tr = document.createElement('tr'), bt = document.createElement('button'); if (x.a === air) tr.className = 'on';
+        tr.innerHTML = '<td></td><td>' + time(x.m) + '</td><td>' + inr(x.p) + '</td><td class="w"><i style="--v:' + (x.p / most).toFixed(3) + '"></i></td>'; bt.type = 'button'; bt.textContent = name(x.a); bt.setAttribute('aria-pressed', String(x.a === air));
+        bt.addEventListener('click', function () { air = x.a; draw(); var f = $$('button', list).filter(function (q) { return q.getAttribute('aria-pressed') === 'true'; })[0]; if (f) f.focus(); }); tr.cells[0].appendChild(bt); list.appendChild(tr);
+      });
+      var H = 130, top = Math.max.apply(null, R) * 1.1, X = function (q) { return 6 + (49 - q) / 48 * (width - 12); }, Y = function (q) { return H - 22 - q / top * (H - 34); };
+      svg.setAttribute('viewBox', '0 0 ' + width + ' ' + H);
+      svg.innerHTML = '<line x1="0" x2="' + width + '" y1="' + (H - 22) + '" y2="' + (H - 22) + '"/><path d="' + R.map(function (q, i) { return (i ? 'L' : 'M') + X(i + 1).toFixed(1) + ' ' + Y(q).toFixed(1); }).join('') + '"/><circle r="6" cx="' + X(d) + '" cy="' + Y(v) + '"/><text x="6" y="' + (H - 4) + '">49 days before</text><text x="' + (width - 6) + '" y="' + (H - 4) + '" text-anchor="end">1 day before</text>';
     }
-    from.addEventListener('change', function () { st.f = +from.value; fit(); }); to.addEventListener('change', function () { st.t = +to.value; fit(); });
-    $('#flySwap').addEventListener('click', function () { var x = st.f; st.f = st.t; st.t = x; fit(); });
-    range.addEventListener('input', function () { st.d = +range.value; draw(); }); addEventListener('resize', draw);
-    fit();
+    from.addEventListener('change', function () { if (to.value === from.value) to.value = from.value === '5' ? 2 : 5; city(); });
+    [to, cab].forEach(function (x) { x.addEventListener('change', trip); }); stop.addEventListener('change', draw);
+    var waiting = false; days.addEventListener('input', function () { if (!waiting && data) { waiting = true; requestAnimationFrame(function () { waiting = false; draw(); }); } });
+    new ResizeObserver(function (e) { var w = Math.round(e[0].contentRect.width); if (w && w !== width) { width = w; if (data) draw(); } }).observe(svg);
+    city();
   });
 })();
