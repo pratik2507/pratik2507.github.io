@@ -2,533 +2,318 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pratik Chouhan — Business Analyst | Data &amp; Operations Analytics</title>
-<meta name="description" content="Pratik Chouhan — Business Analyst in Indore, India. Research operations, KPI tracking, dashboards and data pipelines with SQL, Python, Power BI and AWS.">
-
-<meta name="theme-color" content="#eeede8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#100f0d" media="(prefers-color-scheme: dark)">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pratik Chouhan, business analyst in Indore</title>
+<meta name="description" content="Pratik Chouhan cleans up operational data and turns it into reports people can decide from. Try three live project demos: ride analytics, a YouTube data pipeline and a flight price model.">
+<meta name="theme-color" content="#0b4632">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Pratik Chouhan — Business Analyst">
-<meta property="og:description" content="Data &amp; operations analytics. Track / Validate / Report.">
-<meta property="og:image" content="assets/og-image.png">
+<meta property="og:title" content="Pratik Chouhan, business analyst in Indore">
+<meta property="og:description" content="Pratik Chouhan cleans up operational data and turns it into reports people can decide from. Try three live project demos: ride analytics, a YouTube data pipeline and a flight price model.">
+<meta property="og:image" content="https://pratik2507.github.io/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-
-<!-- set the theme before first paint so there is no flash -->
 <script>
-(function(){try{var m=localStorage.getItem('pc-theme');
-if(!m)m=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-document.documentElement.setAttribute('data-theme',m);}catch(e){}})();
+(function(){try{var m=localStorage.getItem('pc-theme');if(!m)m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',m);}catch(e){}})();
 </script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261216">
 </head>
 <body data-base="">
-
 <a class="skip" href="#main">Skip to content</a>
-<div class="progress" id="progress" aria-hidden="true"></div>
 
-<!-- ================= HEADER ================= -->
-<header class="site-head" id="siteHead">
+<header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="#top">
-      <span class="brand-mark">PC</span>
-      <span class="brand-name">Pratik Chouhan</span>
-    </a>
-
-    <nav class="nav" id="nav" aria-label="Sections">
-      <a href="#about">About</a>
+    <a class="brand" href="#top">Pratik Chouhan</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#work">Projects</a>
       <a href="#experience">Experience</a>
-      <a href="#work">Work</a>
-      <a href="#lab">Lab</a>
       <a href="#skills">Skills</a>
+      <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
-
     <div class="tools">
-      <button class="kbd-btn" id="cmdkBtn" aria-label="Open command palette">
-        Search <kbd>⌘K</kbd>
-      </button>
-
-      <button class="icon-btn" id="themeBtn" aria-label="Switch to dark theme">
+      <button class="kbd-btn" id="cmdkBtn" type="button">Search <kbd id="cmdkKey">Ctrl K</kbd></button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
       </button>
-
-      <a class="head-cta" href="assets/Pratik_Chouhan_Resume.pdf" target="_blank" rel="noopener"><span>Résumé ↗</span></a>
-
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
-        <span></span><span></span>
-      </button>
+      <a class="btn btn-main head-cta" href="assets/Pratik_Chouhan_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     </div>
   </div>
 </header>
 
-<!-- ================= COMMAND PALETTE ================= -->
-<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Command palette">
+<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Search this site">
   <div class="cmdk-box">
-    <input class="cmdk-input" id="cmdkInput" type="text" placeholder="Jump to a section, project or action…"
-           autocomplete="off" spellcheck="false" aria-label="Search commands">
-    <div class="cmdk-list" id="cmdkList" role="listbox"></div>
-    <div class="cmdk-foot">
-      <span>↑↓ Navigate</span><span>↵ Open</span><span>Esc Close</span><span>⇧D Theme</span>
-    </div>
+    <input class="cmdk-input" id="cmdkInput" type="text" placeholder="Find a project, section or link" autocomplete="off" spellcheck="false" aria-label="Search">
+    <div class="cmdk-list" id="cmdkList"></div>
   </div>
 </div>
 
 <main id="main">
-
-<!-- ================= HERO ================= -->
 <section class="hero" id="top">
-  <div class="wrap">
-
-    <p class="banner">
-      <span class="dot" aria-hidden="true"></span>
-      Business Analyst at YRI Science · Indore, India
-    </p>
-
-    <div class="hero-grid">
-      <div class="hero-text">
-        <p class="eyebrow">Track / Validate / Report</p>
-        <h1 class="hero-name" id="heroName">Pratik<br>Chouhan</h1>
-        <p class="hero-lede">
-          Business analyst working across research operations, inventory control and
-          business reporting — keeping trackers honest and turning them into
-          decisions people can act on.
-        </p>
-
-        <ul class="stats" role="list">
-          <li><strong data-count="20" data-suffix="%">20%</strong><span>fewer stock discrepancies at Farmkart</span></li>
-          <li><strong data-count="15" data-suffix="%">15%</strong><span>improvement in product turnover</span></li>
-          <li><strong data-count="95" data-suffix="%">95%</strong><span>reported data accuracy on BI dashboards</span></li>
-        </ul>
-
-        <div class="hero-links">
-          <a class="btn btn-solid" href="assets/Pratik_Chouhan_Resume.pdf" target="_blank" rel="noopener"><span>Résumé PDF</span></a>
-          <a class="btn" href="https://www.linkedin.com/in/ipratikchouhan/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
-          <a class="btn" href="https://github.com/pratik2507" target="_blank" rel="noopener"><span>GitHub</span></a>
-          <a class="btn" href="mailto:chouhanpratik990@gmail.com"><span>Email</span></a>
-        </div>
-
-        <a class="play" href="#lab">
-          <span class="play-ic" aria-hidden="true">▶</span>
-          <span>Try the live dashboard in The Lab</span>
-        </a>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Pratik Chouhan makes messy data add&nbsp;up.</h1>
+      <div class="hero-me">
+        <img src="assets/portrait.jpg" alt="Pratik Chouhan" width="84" height="84">
+        <p>Business analyst in Indore. I clean up operational records and turn them into reports people can decide from.</p>
       </div>
-
-      <figure class="portrait" id="portrait">
-        <img src="assets/portrait.jpg" alt="Portrait of Pratik Chouhan"
-             onerror="if(this.dataset.alt!=='1'){this.dataset.alt='1';this.src='assets/portrait.png';}else{this.closest('.portrait').classList.add('is-empty');this.remove();}">
-        <figcaption class="portrait-ph">
-          <span>Add your photo</span>
-          <code>assets/portrait.jpg</code>
-        </figcaption>
-      </figure>
+      <div class="hero-go">
+        <a class="btn btn-main" href="#work">See the projects</a>
+        <a class="btn btn-line" href="assets/Pratik_Chouhan_Resume.pdf" target="_blank" rel="noopener">Open résumé</a>
+      </div>
     </div>
 
-    <p class="scroll-hint"><span>Scroll to explore</span><i aria-hidden="true"></i></p>
+    <div class="sheet" id="sheet">
+      <div class="sheet-top"><span>What is the total of these rides?</span><button type="button" id="sheetReset">Undo all fixes</button></div>
+      <table>
+        <caption class="vh">Eight rows of ride data, with problems that can be fixed one at a time</caption>
+        <thead><tr><th class="rown"><span class="vh">Row</span></th><th scope="col">Booking</th><th scope="col">Booked at</th><th scope="col">Vehicle</th><th scope="col">Fare</th></tr></thead>
+        <tbody id="sheetRows">
+            <tr data-k="text label" data-n="74"><td class="rown">2</td><td>OLA0003492</td><td data-raw="2025-01-01 16:45" data-ok="2025-01-01 16:45">2025-01-01 16:45</td><td data-raw="auto" data-ok="Auto">auto</td><td class="num" data-raw="₹74" data-ok="74">₹74</td></tr>
+            <tr data-k="date" data-n="245"><td class="rown">3</td><td>OLA0018549</td><td data-raw="01/01/2025 07:07" data-ok="2025-01-01 07:07">01/01/2025 07:07</td><td data-raw="Prime SUV" data-ok="Prime SUV">Prime SUV</td><td class="num" data-raw="245" data-ok="245">245</td></tr>
+            <tr data-k="" data-n="282"><td class="rown">4</td><td>OLA0000781</td><td data-raw="2025-10-02 05:23" data-ok="2025-10-02 05:23">2025-10-02 05:23</td><td data-raw="Prime Sedan" data-ok="Prime Sedan">Prime Sedan</td><td class="num" data-raw="282" data-ok="282">282</td></tr>
+            <tr data-k="dupe" data-n="282"><td class="rown">5</td><td>OLA0000781</td><td data-raw="2025-10-02 05:23" data-ok="2025-10-02 05:23">2025-10-02 05:23</td><td data-raw="Prime Sedan" data-ok="Prime Sedan">Prime Sedan</td><td class="num" data-raw="282" data-ok="282">282</td></tr>
+            <tr data-k="text label" data-n="97"><td class="rown">6</td><td>OLA0007791</td><td data-raw="2025-01-09 10:20" data-ok="2025-01-09 10:20">2025-01-09 10:20</td><td data-raw="auto" data-ok="Auto">auto</td><td class="num" data-raw="₹97" data-ok="97">₹97</td></tr>
+            <tr data-k="text label date" data-n="49"><td class="rown">7</td><td>OLA0020976</td><td data-raw="08/01/2025 08:24" data-ok="2025-01-08 08:24">08/01/2025 08:24</td><td data-raw="bike" data-ok="Bike">bike</td><td class="num" data-raw="₹49" data-ok="49">₹49</td></tr>
+            <tr data-k="test" data-n="1"><td class="rown">8</td><td>TEST00000</td><td data-raw="" data-ok=""></td><td data-raw="" data-ok=""></td><td class="num" data-raw="1" data-ok="1">1</td></tr>
+            <tr data-k="date" data-n="92"><td class="rown">9</td><td>OLA0040607</td><td data-raw="01/01/2025 14:29" data-ok="2025-01-01 14:29">01/01/2025 14:29</td><td data-raw="Auto" data-ok="Auto">Auto</td><td class="num" data-raw="92" data-ok="92">92</td></tr>
+        </tbody>
+        <tfoot><tr><td class="rown"></td><td colspan="3" class="note" id="sheetNote" aria-live="polite"></td><td class="num" id="sheetTotal"></td></tr></tfoot>
+      </table>
+      <div class="fixes" id="fixes">
+        <button class="fix" type="button" data-fix="dupe" aria-pressed="false"><i></i><span>Remove the ride counted twice</span></button>
+        <button class="fix" type="button" data-fix="test" aria-pressed="false"><i></i><span>Remove the test payment</span></button>
+        <button class="fix" type="button" data-fix="text" aria-pressed="false"><i></i><span>Turn 3 text fares into numbers</span></button>
+        <button class="fix" type="button" data-fix="tidy" aria-pressed="false"><i></i><span>Use one date format and one spelling</span></button>
+      </div>
+      <p class="sheet-src">Eight rows from the raw files of the ride analytics project below (synthetic data).</p>
+    </div>
   </div>
 </section>
 
-<!-- ================= 01 ABOUT ================= -->
-<section class="sec" id="about">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-num">01</span><span class="sec-slash">/</span>
-      <h2 class="sec-title">A little context</h2>
-    </div>
+<section id="work">
+  <div class="wrap projects-head">
+    <h2 class="sec-title">Three projects you can try</h2>
+    <p class="sec-lede">Each one has a short brief and a working demo that runs on the project's own output.</p>
+  </div>
 
-    <div class="about-grid">
-      <div class="about-body reveal">
-        <p class="big">
-          Most of my work starts with a messy tracker and ends with a number
-          somebody can make a decision on.
-        </p>
-        <p>
-          I'm a business analyst with experience supporting research operations,
-          mentor–student coordination, inventory control and business reporting.
-          Day to day that means maintaining operational trackers, monitoring
-          progress, validating records and translating what's in them into
-          reports people actually read.
-        </p>
-        <p>
-          My toolkit is Google Sheets and advanced Excel, SQL, Python and Power BI,
-          plus AWS when the data needs a pipeline rather than a spreadsheet. At
-          Farmkart that work turned into measurable process improvements — fewer
-          stock discrepancies and faster inventory turnover.
-        </p>
-        <p>
-          I'm currently finishing an M.Sc. in Mathematics alongside work, after a
-          B.Sc. in Computer Science and a data science certificate from
-          IIIT Bangalore and upGrad.
-        </p>
-      </div>
-
-      <aside class="about-facts reveal">
-        <dl>
-          <div><dt>Based in</dt><dd>Indore, Madhya Pradesh, India</dd></div>
-          <div><dt>Focus</dt><dd>Business analysis, data &amp; operations analytics</dd></div>
-          <div><dt>Currently</dt><dd>Business Analyst — YRI Science</dd></div>
-          <div><dt>Studying</dt><dd>M.Sc. Mathematics</dd></div>
+  <article class="room room-ola" id="ola">
+    <div class="wrap room-grid">
+      <div>
+        <h3>Ola ride analytics</h3>
+        <p class="room-q">When do people book, which rides earn, and where are bookings lost?</p>
+        <dl class="brief">
+          <div><dt>The problem</dt><dd>Ride data arrives as five files with repeated rows, mixed date formats and fares saved as text. Add it up as it is and the revenue comes out wrong.</dd></div>
+          <div><dt>What it does</dt><dd>SQL cleans and joins the files, then checks that no ride was lost or counted twice. The result feeds an Excel dashboard and a Power BI model.</dd></div>
+          <div><dt>What came out</dt><dd>Demand peaks from 5 to 8 pm. Prime SUV gets 9% of bookings but 16.5% of revenue. In weekday rush hours, about 4 in 10 bookings never become a ride.</dd></div>
+          <div><dt>Made with</dt><dd>SQL, Excel, Power BI, Python</dd></div>
         </dl>
-        <a class="txt-link" href="now.html">What I'm doing now ↗</a>
-      </aside>
+        <div class="room-go">
+          <a class="btn btn-ink" href="projects/ola-analytics.html">Read the case study</a>
+          <a class="btn btn-line" href="https://github.com/pratik2507/ola-ride-analytics" target="_blank" rel="noopener">See the code</a>
+        </div>
+      </div>
+      <div class="demo" id="olaDemo">
+        <h4>Pick a vehicle, then tap an hour</h4>
+        <div class="ctl" id="olaVeh" role="group" aria-label="Vehicle type"></div>
+        <div class="ctl" id="olaDay" role="group" aria-label="Days"></div>
+        <div class="ctl" id="olaMet" role="group" aria-label="Show"></div>
+        <p class="say" id="olaSay" aria-live="polite"></p>
+        <div class="bars" id="olaBars" role="group" aria-label="Hours of the day"></div>
+        <div class="bar-x" aria-hidden="true"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span></div>
+        <p class="demo-src">50,000 synthetic bookings for Indore in 2025. Ola does not publish its own data, so this shows the method and not Ola's real business.</p>
+      </div>
     </div>
-  </div>
+  </article>
+
+  <article class="room room-yt room-wide" id="youtube">
+    <div class="wrap">
+      <h3>YouTube trending pipeline</h3>
+      <p class="room-q">What trends in India, the US, the UK and Canada, and for how long?</p>
+      <dl class="brief">
+          <div><dt>The problem</dt><dd>The trending list only shows today. To compare countries you have to collect it every day, and the files come with broken and repeated rows.</dd></div>
+          <div><dt>What it does</dt><dd>Fetches the list each morning, keeps the original, sets broken rows aside with a reason, and builds small summary tables. If the counts stop matching, it halts and sends an email.</dd></div>
+          <div><dt>What came out</dt><dd>A trending video stays listed for 11.8 days in the UK but only 2 in India. Entertainment leads everywhere except the UK, where music does.</dd></div>
+          <div><dt>Made with</dt><dd>AWS (S3, Lambda, Glue, Step Functions), PySpark, SQL. Tested on 1,58,098 real rows, not yet deployed to a live AWS account.</dd></div>
+        </dl>
+      <div class="room-go">
+          <a class="btn btn-ink" href="projects/youtube-pipeline.html">Read the case study</a>
+          <a class="btn btn-line" href="https://github.com/pratik2507/youtube-trending-pipeline-aws" target="_blank" rel="noopener">See the code</a>
+        </div>
+      <div class="demo" id="ytDemo">
+        <h4>Follow the rows through the pipeline</h4>
+        <div class="yt-bar" style="margin-top:.9rem">
+          <div class="ctl" id="ytGeo" role="group" aria-label="Country"></div>
+          <div class="ctl steps" id="ytStep" role="group" aria-label="Pipeline step"></div>
+        </div>
+        <p class="say" id="ytSay" aria-live="polite"></p>
+        <canvas id="ytCanvas" role="img" aria-label="Blocks of rows moving through the pipeline"></canvas>
+        <p class="demo-src">Each square is 100 rows of real trending data, 14 Nov 2017 to 14 Jun 2018.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="room room-fly" id="flight">
+    <div class="wrap room-grid">
+      <div class="demo" id="flyDemo">
+        <h4>What should this flight cost?</h4>
+        <div class="trip">
+          <label>From <select id="flyFrom"></select></label>
+          <button class="swap" id="flySwap" type="button" aria-label="Swap the two cities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></button>
+          <label>To <select id="flyTo"></select></label>
+        </div>
+        <div class="ctl" id="flyCabin" role="group" aria-label="Cabin"></div>
+        <div class="ctl" id="flyStops" role="group" aria-label="Stops"></div>
+        <div class="ctl" id="flyAir" role="group" aria-label="Airline"></div>
+        <div class="days"><label for="flyDays"><span>Days before departure</span><output id="flyDaysOut" for="flyDays"></output></label><input id="flyDays" type="range" min="1" max="49" value="21"></div>
+        <div class="fare">
+          <div aria-live="polite"><p class="price" id="flyPrice"></p><p class="price-r" id="flyRange"></p></div>
+          <svg id="flyCurve" viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+        <p class="demo-src">Predictions made by the trained model for a 9 am departure, at 2022 prices. This is not a live quote.</p>
+      </div>
+      <div>
+        <h3>Flight price prediction</h3>
+        <p class="room-q">Is this fare fair, or should you have booked earlier?</p>
+        <dl class="brief">
+          <div><dt>The problem</dt><dd>The same seat can cost more than twice as much depending on when you book, so it is hard to know what a normal price is.</dd></div>
+          <div><dt>What it does</dt><dd>A model learned from 3 lakh real fares. Give it the route, airline, stops and how early you book, and it predicts the usual price.</dd></div>
+          <div><dt>What came out</dt><dd>Fares start climbing about two weeks before departure. On economy flights it had never seen, the model was off by ₹1,125 on average.</dd></div>
+          <div><dt>Made with</dt><dd>Python, scikit-learn, XGBoost, Streamlit</dd></div>
+        </dl>
+        <div class="room-go">
+          <a class="btn btn-ink" href="projects/flight-price.html">Read the case study</a>
+          <a class="btn btn-line" href="https://github.com/pratik2507/flight-price-prediction" target="_blank" rel="noopener">See the code</a>
+        </div>
+      </div>
+    </div>
+  </article>
 </section>
 
-<!-- ================= 02 WHAT I CAN DO ================= -->
-<section class="sec" id="services">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-num">02</span><span class="sec-slash">/</span>
-      <h2 class="sec-title">What I can do</h2>
-    </div>
-
-    <div class="cards">
-      <article class="card reveal">
-        <h3>Business analysis</h3>
-        <p>Understanding requirements, coordinating process, tracking KPIs and turning operational reality into reporting.</p>
-        <ul class="tags"><li>Requirements</li><li>KPI tracking</li><li>Reporting</li></ul>
-      </article>
-
-      <article class="card reveal">
-        <h3>Dashboards &amp; BI</h3>
-        <p>Interactive dashboards with KPI cards, slicers and trend visuals — built so the reader can answer their own next question.</p>
-        <ul class="tags"><li>Power BI</li><li>Tableau</li><li>Looker-style KPIs</li></ul>
-      </article>
-
-      <article class="card reveal">
-        <h3>SQL &amp; data modelling</h3>
-        <p>Cleaning, joining and aggregating multi-table datasets, then shaping them into a model that holds up under questions.</p>
-        <ul class="tags"><li>SQL</li><li>Joins</li><li>Aggregation</li></ul>
-      </article>
-
-      <article class="card reveal">
-        <h3>Operational trackers</h3>
-        <p>Structured Google Sheets trackers for people, projects and progress — with validation so the data stays trustworthy.</p>
-        <ul class="tags"><li>Google Sheets</li><li>Advanced Excel</li><li>Validation</li></ul>
-      </article>
-
-      <article class="card reveal">
-        <h3>Data pipelines on AWS</h3>
-        <p>Ingest, clean, transform and store with a Bronze–Silver–Gold structure, orchestrated with retries and schedules.</p>
-        <ul class="tags"><li>S3</li><li>Lambda</li><li>Glue</li><li>Step Functions</li></ul>
-      </article>
-
-      <article class="card reveal">
-        <h3>Analytics &amp; ML</h3>
-        <p>Statistical analysis, feature engineering and model tuning when a pattern needs predicting rather than just describing.</p>
-        <ul class="tags"><li>Python</li><li>scikit-learn</li><li>XGBoost</li></ul>
-      </article>
-
-      <article class="card reveal">
-        <h3>Program coordination</h3>
-        <p>Keeping mentors, students and stakeholders aligned — assignments, scheduling, follow-ups and status updates.</p>
-        <ul class="tags"><li>Discord</li><li>NeetoCal</li><li>Stakeholder comms</li></ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 03 EXPERIENCE ================= -->
 <section class="sec" id="experience">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-num">03</span><span class="sec-slash">/</span>
-      <h2 class="sec-title">Experience</h2>
-    </div>
-
-    <ol class="timeline" role="list">
-      <li class="tl-item reveal">
-        <div class="tl-year">2026</div>
-        <div class="tl-body">
-          <h3>Business Analyst <span class="tl-co">— YRI Science</span></h3>
-          <p class="tl-meta">Aug 2026 — Present</p>
-          <ul>
-            <li>Coordinate research-program operations, maintaining student, mentor and project information in structured Google Sheets trackers.</li>
-            <li>Track student–mentor assignments, research progress, pending activities and inactive cases to support timely follow-ups and operational visibility.</li>
-            <li>Support scheduling and communication workflows using Discord and NeetoCal so mentors and students can coordinate meetings.</li>
-            <li>Organise operational data, validate records and prepare status updates and lists that feed program decisions.</li>
-          </ul>
-          <ul class="tags"><li>Google Sheets</li><li>Process coordination</li><li>Data validation</li><li>Reporting</li></ul>
-        </div>
-      </li>
-
-      <li class="tl-item reveal">
-        <div class="tl-year">2023</div>
-        <div class="tl-body">
-          <h3>Inventory Associate <span class="tl-co">— Farmkart</span></h3>
-          <p class="tl-meta">May 2023 — July 2024 · Barwani, Madhya Pradesh</p>
-          <ul>
-            <li>Maintained inventory records and replenishment levels for agricultural products, contributing to a 20% reduction in stock discrepancies.</li>
-            <li>Implemented inventory-control procedures that cut excess inventory by 10% and improved product turnover by 15%.</li>
-            <li>Ran inventory audits and Excel-based validation checks to catch discrepancies and support accurate order fulfilment.</li>
-            <li>Introduced QR-code and barcode tracking practices, reducing recording errors by 12%.</li>
-          </ul>
-          <ul class="tags"><li>Inventory control</li><li>Advanced Excel</li><li>Audits</li><li>Process design</li></ul>
-        </div>
-      </li>
-
-      <li class="tl-item reveal">
-        <div class="tl-year">2023</div>
-        <div class="tl-body">
-          <h3>Business Analyst Intern <span class="tl-co">— The Sparks Foundation</span></h3>
-          <p class="tl-meta">March 2023 — April 2023</p>
-          <ul>
-            <li>Built Tableau dashboards to monitor business trends and support BI reporting, maintaining 95% reported data accuracy.</li>
-            <li>Performed statistical analysis of customer behaviour and prepared insights on acquisition, retention and monetisation.</li>
-          </ul>
-          <ul class="tags"><li>Tableau</li><li>Statistical analysis</li><li>BI reporting</li></ul>
-        </div>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- ================= 04 SELECTED PROJECTS ================= -->
-<section class="sec" id="work">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-num">04</span><span class="sec-slash">/</span>
-      <h2 class="sec-title">Selected projects</h2>
-    </div>
-
-    <div class="car-top">
-      <p class="hint">Scroll or drag · arrow keys</p>
-      <div class="car-ctrl">
-        <button class="car-btn" id="prev" aria-label="Previous project">←</button>
-        <span class="car-count" id="count">01 / 03</span>
-        <button class="car-btn" id="next" aria-label="Next project">→</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="car" id="car" tabindex="0" aria-label="Projects carousel">
-    <div class="car-track" id="track">
-
-      <article class="proj">
-        <p class="proj-num">01 / 03</p>
-        <h3>Ola ride analytics, end to end</h3>
-        <p>Analysed ride-booking data for demand patterns, peak periods, revenue trends, driver ratings and vehicle-type performance — cleaned, joined and checked in SQL, with an Excel dashboard and a Power BI model.</p>
-        <ul class="tags"><li>SQL</li><li>Excel</li><li>Power BI</li></ul>
-        <div class="proj-links">
-          <a class="txt-link" href="projects/ola-analytics.html">Case study ↗</a>
-          <a class="txt-link" href="https://github.com/pratik2507/ola-ride-analytics" target="_blank" rel="noopener">Code on GitHub ↗</a>
-        </div>
-      </article>
-
-      <article class="proj">
-        <p class="proj-num">02 / 03</p>
-        <h3>YouTube trending pipeline on AWS</h3>
-        <p>An automated pipeline that ingests, cleans, transforms and stores YouTube data across a Bronze–Silver–Gold structure, orchestrated with Step Functions for scheduling and retries.</p>
-        <ul class="tags"><li>S3</li><li>Lambda</li><li>Glue</li><li>Step Functions</li></ul>
-        <div class="proj-links">
-          <a class="txt-link" href="projects/youtube-pipeline.html">Case study ↗</a>
-          <a class="txt-link" href="https://github.com/pratik2507/youtube-trending-pipeline-aws" target="_blank" rel="noopener">Code on GitHub ↗</a>
-        </div>
-      </article>
-
-      <article class="proj">
-        <p class="proj-num">03 / 03</p>
-        <h3>Flight price prediction</h3>
-        <p>A price-prediction workflow covering preprocessing, feature engineering and XGBoost tuning on 3 lakh real fares, with a Streamlit app that takes flight details and returns a predicted price.</p>
-        <ul class="tags"><li>Python</li><li>XGBoost</li><li>scikit-learn</li><li>Streamlit</li></ul>
-        <div class="proj-links">
-          <a class="txt-link" href="projects/flight-price.html">Case study ↗</a>
-          <a class="txt-link" href="https://github.com/pratik2507/flight-price-prediction" target="_blank" rel="noopener">Code on GitHub ↗</a>
-        </div>
-      </article>
-
-    </div>
-  </div>
-
-  <div class="wrap"><p class="hint hint-sm">Swipe or tap a project</p></div>
-</section>
-
-<!-- ================= 05 THE LAB ================= -->
-<section class="sec" id="lab">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-num">05</span><span class="sec-slash">/</span>
-      <h2 class="sec-title">The lab</h2>
-    </div>
-    <p class="sec-lede reveal">
-      A working chart rather than a screenshot of one. Switch the metric and the
-      vehicle type — it redraws in the browser.
-    </p>
-
-    <!-- live dashboard -->
-    <div class="viz reveal">
-      <div class="viz-head">
-        <h3 class="viz-title">Ride demand by hour</h3>
-        <span class="viz-badge">Sample data</span>
-
-        <div class="seg" id="vizMetric" role="group" aria-label="Metric">
-          <button data-metric="rides" aria-pressed="true">Rides</button>
-          <button data-metric="revenue" aria-pressed="false">Revenue</button>
-          <button data-metric="rating" aria-pressed="false">Rating</button>
-        </div>
-
-        <div class="seg" id="vizType" role="group" aria-label="Vehicle type">
-          <button data-type="all" aria-pressed="true">All</button>
-          <button data-type="mini" aria-pressed="false">Mini</button>
-          <button data-type="sedan" aria-pressed="false">Sedan</button>
-          <button data-type="suv" aria-pressed="false">SUV</button>
-          <button data-type="auto" aria-pressed="false">Auto</button>
-        </div>
-      </div>
-
-      <dl class="viz-kpis">
-        <div class="kpi"><dt>Total rides</dt><dd id="kpiRides">—</dd></div>
-        <div class="kpi"><dt>Revenue</dt><dd id="kpiRev">—</dd></div>
-        <div class="kpi"><dt>Peak hour</dt><dd id="kpiPeak">—</dd></div>
-        <div class="kpi"><dt>Avg rating</dt><dd id="kpiRate">—</dd></div>
-      </dl>
-
-      <div class="viz-plot" id="vizPlot"><span class="tip" id="vizTip"></span></div>
-
-      <p class="viz-foot">Drawn with plain SVG — no chart library. Sample data shaped like the Ola set.</p>
-    </div>
-
-    <div class="lab-grid">
-      <a class="lab-item reveal" href="lab/validating-a-tracker.html">
-        <span class="lab-tag">Write-up</span>
-        <h3>Validating a tracker before anyone reports off it</h3>
-        <p>The checks I run on a sheet before it becomes someone's source of truth.</p>
-        <span class="lab-go">Open ↗</span>
-      </a>
-
-      <a class="lab-item reveal" href="lab/bronze-silver-gold.html">
-        <span class="lab-tag">Walk-through</span>
-        <h3>Bronze, silver, gold — in practice</h3>
-        <p>What actually goes in each layer, and what I got wrong the first time.</p>
-        <span class="lab-go">Open ↗</span>
-      </a>
-
-      <a class="lab-item reveal" href="lab/kpi-that-matter.html">
-        <span class="lab-tag">Notes</span>
-        <h3>Picking the five KPIs that matter</h3>
-        <p>How I cut a twenty-metric dashboard down to the ones that change a decision.</p>
-        <span class="lab-go">Open ↗</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 06 SKILLS & EDUCATION ================= -->
-<section class="sec" id="skills">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-num">06</span><span class="sec-slash">/</span>
-      <h2 class="sec-title">Skills &amp; education</h2>
-    </div>
-
-    <div class="skill-grid">
-      <div class="skill-col reveal">
-        <h3>Business analysis</h3>
-        <ul><li>Requirements understanding</li><li>Process coordination</li><li>KPI tracking</li><li>Operational reporting</li><li>Data validation</li></ul>
-      </div>
-      <div class="skill-col reveal">
-        <h3>Data &amp; BI</h3>
-        <ul><li>Advanced Excel</li><li>Google Sheets</li><li>Power BI</li><li>Tableau</li><li>SQL</li><li>Python</li></ul>
-      </div>
-      <div class="skill-col reveal">
-        <h3>Operations</h3>
-        <ul><li>Research operations</li><li>Mentor–student coordination</li><li>Progress tracking</li><li>Scheduling</li><li>Stakeholder communication</li></ul>
-      </div>
-      <div class="skill-col reveal">
-        <h3>Automation &amp; cloud</h3>
-        <ul><li>Google Sheets automation</li><li>Workflow improvement</li><li>Data pipelines</li><li>AWS — S3, Lambda, Glue</li><li>Step Functions, SageMaker</li></ul>
-      </div>
-      <div class="skill-col reveal">
-        <h3>Analytics</h3>
-        <ul><li>Data cleaning</li><li>Statistical analysis</li><li>Dashboarding</li><li>Data modeling</li><li>Machine learning</li><li>scikit-learn, XGBoost</li></ul>
-      </div>
-      <div class="skill-col reveal">
-        <h3>Education</h3>
-        <ul>
-          <li><strong>M.Sc. Mathematics</strong><br>SBN PG College, Barwani · 2022 — present</li>
-          <li><strong>B.Sc. Computer Science</strong><br>Shri Vaishnav Vidyapeeth Vishwavidyalaya, Indore · 2018 — 2021 · CGPA 7.90</li>
-          <li><strong>Advanced Certificate in Data Science</strong><br>IIIT Bangalore &amp; upGrad</li>
+    <h2 class="sec-title">Experience</h2>
+    <div class="jobs">
+      <article class="job">
+        <div><h3>Business Analyst</h3><p class="at">YRI Science</p><p class="when">Aug 2026 to present</p></div>
+        <ul class="ticks">
+          <li>Coordinate research-program operations, keeping student, mentor and project records in structured Google Sheets trackers.</li>
+          <li>Track mentor assignments, research progress, pending activities and inactive cases, so follow-ups happen on time.</li>
+          <li>Support scheduling and communication through Discord and NeetoCal.</li>
+          <li>Validate records and prepare the status updates that feed program decisions.</li>
         </ul>
+      </article>
+      <article class="job">
+        <div><h3>Inventory Associate</h3><p class="at">Farmkart, Barwani</p><p class="when">May 2023 to July 2024</p></div>
+        <div>
+          <div class="figs">
+            <p><strong>20%</strong><span>fewer stock discrepancies</span></p>
+            <p><strong>15%</strong><span>better product turnover</span></p>
+            <p><strong>12%</strong><span>fewer recording errors</span></p>
+            <p><strong>10%</strong><span>less excess inventory</span></p>
+          </div>
+          <ul class="ticks">
+            <li>Maintained inventory records and replenishment levels for agricultural products.</li>
+            <li>Put inventory-control procedures in place and ran audits with Excel validation checks.</li>
+            <li>Introduced QR-code and barcode tracking.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div><h3>Business Analyst Intern</h3><p class="at">The Sparks Foundation</p><p class="when">March to April 2023</p></div>
+        <ul class="ticks">
+          <li>Built Tableau dashboards to follow business trends, with 95% reported data accuracy.</li>
+          <li>Analysed customer behaviour and prepared insights on acquisition, retention and monetisation.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-sunk" id="skills">
+  <div class="wrap">
+    <h2 class="sec-title">Skills, and where I used them</h2>
+    <div class="matrix-wrap" tabindex="0" role="region" aria-label="Skills by project and job">
+      <table class="matrix">
+        <thead><tr><td></td><th scope="col">Ola rides<small>project</small></th><th scope="col">YouTube<small>project</small></th><th scope="col">Flight prices<small>project</small></th><th scope="col">YRI Science<small>job</small></th><th scope="col">Farmkart<small>job</small></th><th scope="col">Sparks<small>internship</small></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">SQL</th><td class="on">Cleaning, checks</td><td class="on">Athena queries</td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td></tr>
+          <tr><th scope="row">Excel</th><td class="on">Dashboard</td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td class="on">Validation, audits</td><td><span class="vh">not used</span></td></tr>
+          <tr><th scope="row">Google Sheets</th><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td class="on">Trackers</td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td></tr>
+          <tr><th scope="row">Power BI</th><td class="on">Data model, DAX</td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td></tr>
+          <tr><th scope="row">Tableau</th><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td class="on">Dashboards</td></tr>
+          <tr><th scope="row">Python</th><td class="on">Data build</td><td class="on">Pipeline</td><td class="on">Model</td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td></tr>
+          <tr><th scope="row">Machine learning</th><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td class="on">XGBoost</td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td></tr>
+          <tr><th scope="row">AWS</th><td><span class="vh">not used</span></td><td class="on">S3, Lambda, Glue</td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td></tr>
+          <tr><th scope="row">Statistics</th><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td class="on">Evaluation</td><td><span class="vh">not used</span></td><td><span class="vh">not used</span></td><td class="on">Customer behaviour</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="help">
+      <div><h3>Trackers people can trust</h3><p>Google Sheets and Excel trackers for people, stock and progress, with validation built in.</p></div>
+      <div><h3>Dashboards that answer questions</h3><p>A few KPIs, the right filters, and a clear view of what changed.</p></div>
+      <div><h3>Clean, joined data</h3><p>SQL that combines many tables and proves the totals still match.</p></div>
+      <div><h3>Reports that run themselves</h3><p>Sheets automation and AWS pipelines for the work nobody should repeat by hand.</p></div>
+      <div><h3>Analysis and prediction</h3><p>Statistics and machine learning when describing the past is not enough.</p></div>
+      <div><h3>Program coordination</h3><p>Assignments, scheduling, follow-ups and status updates across a team.</p></div>
+    </div>
+
+    <h3 class="sub">Education</h3>
+    <div class="edu">
+      <p><strong>M.Sc. Mathematics</strong>SBN PG College, Barwani<br>2022 to present</p>
+      <p><strong>B.Sc. Computer Science</strong>Shri Vaishnav Vidyapeeth Vishwavidyalaya, Indore<br>2018 to 2021, CGPA 7.90</p>
+      <p><strong>Advanced Certificate in Data Science</strong>IIIT Bangalore and upGrad</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap about">
+    <img src="assets/portrait.jpg" alt="Portrait of Pratik Chouhan" loading="lazy">
+    <div>
+      <h2 class="sec-title">Most of my work starts with a messy tracker</h2>
+      <p>It ends with a number somebody can make a decision on. I have done that for research programs, mentor and student coordination, warehouse stock and business reporting.</p>
+      <p>I use Google Sheets and advanced Excel, SQL, Python and Power BI, plus AWS when the data needs a pipeline and not a spreadsheet. I am finishing an M.Sc. in Mathematics, after a B.Sc. in Computer Science and a data science certificate.</p>
+      <ul class="rules">
+        <li><strong>Check the data before the chart</strong><span>Validate first, then find where the sheet disagrees with reality.</span></li>
+        <li><strong>Build the boring system</strong><span>A tracker anyone can pick up, documented once and properly.</span></li>
+        <li><strong>Report to the decision</strong><span>Five numbers, not twenty. Lead with what changed and end with what to do.</span></li>
+      </ul>
+      <h3 class="sub" id="lab">Notes from the work</h3>
+      <div class="notes">
+        <a href="lab/validating-a-tracker.html"><strong>Validating a tracker</strong><span>Five checks before anyone reports from it</span></a>
+        <a href="lab/bronze-silver-gold.html"><strong>Bronze, silver, gold</strong><span>What goes in each layer of a pipeline</span></a>
+        <a href="lab/kpi-that-matter.html"><strong>Five KPIs, not twenty</strong><span>Cutting a dashboard down to what matters</span></a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= 07 HOW I WORK ================= -->
-<section class="sec" id="how">
+<section class="contact" id="contact">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-num">07</span><span class="sec-slash">/</span>
-      <h2 class="sec-title">How I work</h2>
-    </div>
-
-    <div class="how-grid">
-      <article class="how reveal">
-        <span class="how-n">i</span>
-        <h3>Trust the data before trusting the chart</h3>
-        <ul><li>Validate records first, visualise second</li><li>Find where the sheet disagrees with reality</li><li>Say what the number does not cover</li></ul>
-      </article>
-      <article class="how reveal">
-        <span class="how-n">ii</span>
-        <h3>Build the boring system</h3>
-        <ul><li>A tracker anyone can pick up</li><li>Automate the step that gets skipped</li><li>Document it once, properly</li></ul>
-      </article>
-      <article class="how reveal">
-        <span class="how-n">iii</span>
-        <h3>Report to the decision</h3>
-        <ul><li>Five numbers, not twenty</li><li>Lead with what changed</li><li>End with what to do about it</li></ul>
-      </article>
+    <h2>Got a tracker that doesn't add&nbsp;up?</h2>
+    <p>Write to me about business analyst and data analytics roles, or a dataset you want sorted out.</p>
+    <div class="mail"><a href="mailto:chouhanpratik990@gmail.com">chouhanpratik990@gmail.com</a><button class="btn btn-line" type="button" data-copy="chouhanpratik990@gmail.com">Copy email</button></div>
+    <div class="contact-links">
+      <a class="btn btn-line" href="https://www.linkedin.com/in/ipratikchouhan/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-line" href="https://github.com/pratik2507" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-line" href="assets/Pratik_Chouhan_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
     </div>
   </div>
 </section>
-
-<!-- ================= 08 CONTACT ================= -->
-<section class="sec sec-contact" id="contact">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-num">08</span><span class="sec-slash">/</span>
-      <h2 class="sec-title">Contact</h2>
-    </div>
-
-    <h3 class="contact-big reveal">Let's connect</h3>
-    <p class="reveal">
-      <a class="mail" href="mailto:chouhanpratik990@gmail.com">chouhanpratik990@gmail.com</a>
-      <button class="copy-btn" id="copyBtn" data-copy="chouhanpratik990@gmail.com">Copy</button>
-    </p>
-
-    <div class="contact-links reveal">
-      <a href="https://www.linkedin.com/in/ipratikchouhan/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="https://github.com/pratik2507" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="assets/Pratik_Chouhan_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
-      <a href="now.html">Now ↗</a>
-    </div>
-  </div>
-</section>
-
 </main>
 
-<!-- ================= FOOTER ================= -->
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p>© <span id="yr">2026</span> Pratik Chouhan</p>
-    <p>Indore, India · <span class="clock" id="clock"></span></p>
-    <p class="foot-note">Built in plain HTML, CSS and JS. No framework.</p>
-    <p class="foot-links">
-      <a href="lab/validating-a-tracker.html">Lab</a>
-      <a href="#top">Back to top ↑</a>
-    </p>
+    <p>Pratik Chouhan, Indore. Local time <span id="clock"></span></p>
+    <p><a href="now.html">What I'm doing now</a><a href="#top">Back to top</a></p>
   </div>
 </footer>
-
-<script src="script.js"></script>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js?v=20261216"></script>
+<script src="home.js?v=20261216"></script>
 </body>
 </html>
