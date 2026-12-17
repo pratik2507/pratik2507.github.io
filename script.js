@@ -5,20 +5,16 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* theme: follow the system until the visitor chooses */
+  /* theme: one default look, and the visitor can switch */
   var themeBtn = $('#themeBtn');
   function setTheme(mode, save) {
     root.setAttribute('data-theme', mode);
     themeBtn.setAttribute('aria-label', mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    if (save) { try { localStorage.setItem('pc-theme', mode); } catch (e) {} }
+    if (save) { try { localStorage.setItem('pc-look', mode); } catch (e) {} }
   }
   function toggleTheme() { setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true); }
   setTheme(root.getAttribute('data-theme'), false);
   themeBtn.addEventListener('click', toggleTheme);
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-    var saved = null; try { saved = localStorage.getItem('pc-theme'); } catch (err) {}
-    if (!saved) setTheme(e.matches ? 'dark' : 'light', false);
-  });
 
   /* menu on small screens */
   var nav = $('#nav'), burger = $('#burger');

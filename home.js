@@ -6,10 +6,10 @@
   var num = function (n) { return Math.round(n).toLocaleString('en-IN'); };
   var inr = function (n) { return '₹' + num(n); };
   var pct = function (x) { return (100 * x).toFixed(1) + '%'; };
-  var get = function (f) { return fetch('assets/data/' + f + '?v=20261216c').then(function (r) { if (!r.ok) throw new Error(f); return r.json(); }); };
+  var get = function (f) { return fetch('assets/data/' + f + '?v=20261217b').then(function (r) { if (!r.ok) throw new Error(f); return r.json(); }); };
   var failed = function (panel) { return function (e) { console.error(e); $('.foot-note', panel).textContent = 'The demo data did not load. Refresh the page to try again.'; }; };
   function near(el, start) {
-    var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); start(); } }, { rootMargin: '600px' });
+    var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); (window.requestIdleCallback || setTimeout)(start); } }, { rootMargin: '600px' });
     o.observe(el);
   }
   /* tabs: click, or arrow keys */
@@ -26,6 +26,17 @@
     });
   }
   tabs($('#ytPanel .flow'));
+
+  /* one tooltip for every chart */
+  var tip = document.createElement('div'); tip.className = 'tip'; tip.setAttribute('aria-hidden', 'true'); document.body.appendChild(tip);
+  document.addEventListener('pointermove', function (e) {
+    var t = e.pointerType === 'mouse' && e.target.closest ? e.target.closest('[data-tip]') : null;
+    if (!t) { if (tip.textContent) { tip.textContent = ''; tip.style.visibility = 'hidden'; } return; }
+    if (tip.textContent !== t.dataset.tip) tip.textContent = t.dataset.tip;
+    tip.style.visibility = 'visible'; tip.style.transform = 'translate(' + Math.min(e.clientX + 14, innerWidth - 270) + 'px,' + (e.clientY + 16) + 'px)';
+  }, { passive: true });
+  function hideTip() { if (tip.textContent) { tip.textContent = ''; tip.style.visibility = 'hidden'; } }
+  addEventListener('scroll', hideTip, { passive: true }); document.addEventListener('change', hideTip); document.addEventListener('keydown', hideTip);
 
   /* ---------- ride dashboard ---------- */
   var panel = $('#olaPanel');
@@ -49,7 +60,7 @@
           } } }
       return out;
     }
-    var ALL = sum({ v: '', d: '', h: '' })[0];
+    var ALL = sum({ v: '', d: '', h: '' })[0], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], trend = $('#dTrend'), tw = 900, view = [];
 
     /* build the marks once; later only their values change */
     var bars = $('#dBars'), heat = $('#dHeat'), B = [], H = [], VR = [], LR = [], frag = document.createDocumentFragment();
@@ -68,16 +79,17 @@
 
     function set(id, text, small, good) { $('#' + id).textContent = text; var s = $('#' + id + 's'); s.textContent = small || ''; s.className = good === undefined ? '' : good ? 'up' : 'down'; }
     function draw() {
-      var f = { v: fV.value, d: fD.value, h: fH.value }, on = f.v !== '' || f.d !== '' || f.h !== '', T = sum(f)[0], a = T.c / T.b, A = ALL.c / ALL.b, fare = T.r / T.c, F = ALL.r / ALL.c, lost = T.b - T.c;
+      var t0 = performance.now(), f = { v: fV.value, d: fD.value, h: fH.value }, on = f.v !== '' || f.d !== '' || f.h !== '', T = sum(f)[0], a = T.c / T.b, A = ALL.c / ALL.b, fare = T.r / T.c, F = ALL.r / ALL.c, lost = T.b - T.c;
       set('k0', num(T.b), on ? pct(T.b / ALL.b) + ' of all' : ''); set('k1', pct(a), on ? (a >= A ? '+' : '−') + Math.abs(100 * (a - A)).toFixed(1) + ' points vs all' : '', on ? a >= A : undefined);
       set('k2', inr(T.r), on ? pct(T.r / ALL.r) + ' of all' : ''); set('k3', inr(fare), on ? (fare >= F ? '+' : '−') + inr(Math.abs(fare - F)) + ' vs all' : ''); set('k4', num(lost), on ? pct(lost / T.b) + ' of these' : '31.5% of all');
       var s = sum({ v: f.v, d: f.d, h: '' }, 'h'), top = 0, k; for (k = 0; k < 24; k++) top = Math.max(top, s[k].b);
       bars.classList.toggle('has', f.h !== '');
-      B.forEach(function (b, k) { b.firstChild.style.setProperty('--v', (s[k].b / top).toFixed(3)); b.setAttribute('aria-pressed', String(f.h === String(k))); var t = hour(k) + ', ' + num(s[k].b) + ' bookings'; b.title = t; b.setAttribute('aria-label', t); });
+      B.forEach(function (b, k) { b.firstChild.style.setProperty('--v', (s[k].b / top).toFixed(3)); b.setAttribute('aria-pressed', String(f.h === String(k))); var t = hour(k) + ', ' + num(s[k].b) + ' bookings, ' + pct(s[k].c / s[k].b) + ' completed'; b.dataset.tip = t; b.setAttribute('aria-label', t); });
+      view = s;
       var V = sum({ v: '', d: f.d, h: f.h }, 'v'), most = Math.max.apply(null, Object.keys(V).map(function (k) { return V[k].r; }));
       VR.forEach(function (r, k) { r.cells[1].textContent = inr(V[k].r); r.cells[2].textContent = inr(V[k].r / V[k].c); r.cells[3].firstChild.style.setProperty('--v', (V[k].r / most).toFixed(3)); r.className = f.v === String(k) ? 'on' : ''; });
       var W = sum({ v: f.v, d: '', h: '' }, 'wh'), hot = 0; for (k in W) hot = Math.max(hot, W[k].b);
-      H.forEach(function (c, k) { c.style.setProperty('--a', (W[k].b / hot * .95).toFixed(2)); c.title = DAYS[k / 24 | 0] + ' ' + hour(k % 24) + ', ' + num(W[k].b) + ' bookings'; c.className = f.h === String(k % 24) && f.d === String(k / 24 | 0) ? 'on' : ''; });
+      H.forEach(function (c, k) { c.style.setProperty('--a', (W[k].b / hot * .95).toFixed(2)); c.dataset.tip = DAYS[k / 24 | 0] + ' ' + hour(k % 24) + ', ' + num(W[k].b) + ' bookings'; c.className = f.h === String(k % 24) && f.d === String(k / 24 | 0) ? 'on' : ''; });
       LR.forEach(function (r) { var x = T[r.dataset.m]; r.cells[1].textContent = num(x); r.cells[2].textContent = pct(x / T.b); r.cells[3].firstChild.style.setProperty('--v', (x / T.b / .25 > 1 ? 1 : x / T.b / .25).toFixed(3)); });
       $('#fReset').disabled = !on;
       var q = [];
@@ -87,7 +99,21 @@
       SQL = 'SELECT COUNT(*)                            AS bookings,\n       ROUND(100.0 * AVG(is_completed), 1) AS completed_pct,\n       SUM(fare)                           AS revenue,\n       ROUND(AVG(fare), 1)                 AS avg_fare,\n       SUM(NOT is_completed)               AS lost\nFROM v_rides' + (q.length ? '\nWHERE ' + q.join('\n  AND ') : '') + ';';
       $('#sqlText').textContent = SQL;
       $('#sqlRow').innerHTML = [num(T.b), (100 * a).toFixed(1), num(T.r), fare.toFixed(1), num(lost)].map(function (x) { return '<td class="num">' + x + '</td>'; }).join('');
+      drawTrend();
+      $('#ms').textContent = 'Recalculated in ' + Math.max(.1, performance.now() - t0).toFixed(1) + ' ms, in your browser.';
     }
+    function drawTrend() {
+      var R = MON.map(function (_, m) { return D.m.reduce(function (a, x, v) { return a + (fV.value === '' || +fV.value === v ? x[m] : 0); }, 0); }), H = 150, top = Math.max.apply(null, R) * 1.12;
+      var X = function (m) { return 26 + m / 11 * (tw - 52); }, Y = function (r) { return H - 24 - r / top * (H - 34); }, pts = R.map(function (r, m) { return X(m).toFixed(1) + ' ' + Y(r).toFixed(1); });
+      trend.setAttribute('viewBox', '0 0 ' + tw + ' ' + H);
+      trend.innerHTML = '<path class="a" d="M' + pts.join('L') + 'L' + X(11) + ' ' + (H - 24) + 'L' + X(0) + ' ' + (H - 24) + 'Z"/><path class="l" d="M' + pts.join('L') + '"/>' + R.map(function (r, m) {
+        return '<circle r="4" cx="' + X(m) + '" cy="' + Y(r) + '"/><text x="' + X(m) + '" y="' + (H - 5) + '" text-anchor="middle">' + MON[m] + '</text><rect x="' + (X(m) - tw / 24) + '" y="0" width="' + tw / 12 + '" height="' + H + '" data-tip="' + MON[m] + ' 2025, ' + inr(r) + '"/>'; }).join('');
+    }
+    new ResizeObserver(function (e) { var w = Math.round(e[0].contentRect.width); if (w && w !== tw) { tw = w; drawTrend(); } }).observe(trend);
+    $('#csv').addEventListener('click', function () {
+      var t = Object.keys(view).map(function (k) { var x = view[k]; return [k, x.b, x.c, x.r, x.c ? (x.r / x.c).toFixed(1) : ''].join(','); }).join('\n');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['hour,bookings,completed,revenue,avg_fare\n' + t + '\n'], { type: 'text/csv' })); a.download = 'rides-by-hour.csv'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    });
     var SQL = '';
     [fV, fD, fH].forEach(function (s) { s.addEventListener('change', draw); });
     bars.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { fH.value = fH.value === b.dataset.h ? '' : b.dataset.h; draw(); } });
@@ -144,7 +170,8 @@
       });
       var H = 130, top = Math.max.apply(null, R) * 1.1, X = function (q) { return 6 + (49 - q) / 48 * (width - 12); }, Y = function (q) { return H - 22 - q / top * (H - 34); };
       svg.setAttribute('viewBox', '0 0 ' + width + ' ' + H);
-      svg.innerHTML = '<line x1="0" x2="' + width + '" y1="' + (H - 22) + '" y2="' + (H - 22) + '"/><path d="' + R.map(function (q, i) { return (i ? 'L' : 'M') + X(i + 1).toFixed(1) + ' ' + Y(q).toFixed(1); }).join('') + '"/><circle r="6" cx="' + X(d) + '" cy="' + Y(v) + '"/><text x="6" y="' + (H - 4) + '">49 days before</text><text x="' + (width - 6) + '" y="' + (H - 4) + '" text-anchor="end">1 day before</text>';
+      var shape = R.map(function (q, i) { return X(i + 1).toFixed(1) + ' ' + Y(q).toFixed(1); }).join('L');
+      svg.innerHTML = '<path class="a" d="M' + shape + 'L' + X(49) + ' ' + (H - 22) + 'L' + X(1) + ' ' + (H - 22) + 'Z"/><line x1="0" x2="' + width + '" y1="' + (H - 22) + '" y2="' + (H - 22) + '"/><path d="' + R.map(function (q, i) { return (i ? 'L' : 'M') + X(i + 1).toFixed(1) + ' ' + Y(q).toFixed(1); }).join('') + '"/><circle r="6" cx="' + X(d) + '" cy="' + Y(v) + '"/><text x="6" y="' + (H - 4) + '">49 days before</text><text x="' + (width - 6) + '" y="' + (H - 4) + '" text-anchor="end">1 day before</text>';
     }
     from.addEventListener('change', function () { if (to.value === from.value) to.value = from.value === '5' ? 2 : 5; city(); });
     [to, cab].forEach(function (x) { x.addEventListener('change', trip); }); stop.addEventListener('change', draw);

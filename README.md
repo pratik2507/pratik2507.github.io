@@ -8,7 +8,7 @@ Plain HTML, CSS aur JavaScript. Koi framework, library ya build step nahi. `main
 
 | Demo | Data |
 |---|---|
-| **Ride dashboard**: vehicle, day aur hour filter, saath me SQL aur data cleaning | `assets/data/rides.json`, [ola-ride-analytics](https://github.com/pratik2507/ola-ride-analytics) se |
+| **Ride dashboard**: vehicle, day aur hour filter, SQL, data cleaning aur CSV download | `assets/data/rides.json`, [ola-ride-analytics](https://github.com/pratik2507/ola-ride-analytics) se |
 | **AWS pipeline**: har step par click karke dekho | `index.html` me hi, [youtube-trending-pipeline-aws](https://github.com/pratik2507/youtube-trending-pipeline-aws) se |
 | **Flight price**: trained model ki predictions | `assets/data/fares-*.json`, [flight-price-prediction](https://github.com/pratik2507/flight-price-prediction) se |
 
@@ -37,7 +37,17 @@ assets/           resume, photo, font, charts, demo data
 | Project ka brief | `index.html` me `id="ola"`, `id="youtube"`, `id="flight"` |
 | Colours | `styles.css` ki shuru ki lines (light aur dark dono) |
 
-CSS ya JS badlo to HTML files me `?v=20261216c` ko naya kar do, taaki visitors ko purana version na dikhe.
+CSS ya JS badlo to HTML files me `?v=20261217b` ko naya kar do, taaki visitors ko purana version na dikhe.
+
+## Rang ka matlab
+
+| Variable | Rang | Kahan |
+|---|---|---|
+| `--blue` | Royal blue | Bookings, buttons, links |
+| `--c2` | Green | Paisa: revenue aur fare |
+| `--c3` | Red | Nuksaan: lost bookings aur galti |
+
+Site sabke liye light me khulti hai. Visitor upar ke icon se dark kar sakta hai, aur uski pasand yaad rehti hai.
 
 ## Site ko fast rakhne ke niyam
 
@@ -45,4 +55,4 @@ CSS ya JS badlo to HTML files me `?v=20261216c` ko naya kar do, taaki visitors k
 - Photo `.webp` me, aur jitni badi dikhti hai utni hi badi.
 - Demo ka data tabhi load hota hai jab visitor us section ke paas pahunche.
 
-Font: [Archivo](https://github.com/Omnibus-Type/Archivo), SIL Open Font License (`assets/fonts/OFL.txt`).
+Font: [Geist](https://github.com/vercel/geist-font), SIL Open Font License (`assets/fonts/OFL.txt`).
